@@ -75,4 +75,343 @@
     .stat strong{font-size:21px;color:white;display:block}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
     section{padding:76px 0}
     .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}
-    .
+    .kicker{font-size:11px;color:var(--red2);font-weight:950;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.6px;line-height:1.08;margin:8px 0 0}
+    .section-head p{color:var(--muted);max-width:430px;margin:0;font-size:14px}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+    .search{flex:1;min-width:210px;background:#141419;border:1px solid var(--line);color:white;border-radius:12px;padding:12px 15px;outline:none}
+    .search:focus{border-color:var(--red)}
+    .filter{background:#141419;color:#c6c6cc;border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer}
+    .filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:white}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .card{background:linear-gradient(145deg,#17171d,#101014);border:1px solid #303038;border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:.22s}
+    .card:hover{transform:translateY(-4px);border-color:#ed1c2e99;box-shadow:var(--shadow)}
+    .card:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#ed1c2e0d;right:-65px;top:-65px}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;position:relative}
+    .service-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#ed1c2e1b;color:#ff6977;font-size:21px}
+    .pill{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#ff9aa3;border:1px solid #ed1c2e55;padding:5px 8px;border-radius:99px;font-weight:900}
+    .card h3{font-size:19px;margin:0 0 7px;letter-spacing:-.4px}
+    .card p{font-size:13px;color:#b2b2bb;margin:0 0 15px;min-height:58px}
+    .price-lines{border-top:1px solid #ffffff12;padding-top:13px;display:grid;gap:7px}
+    .price-line{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#c7c7ce}
+    .price-line strong{color:white;white-space:nowrap}
+    .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+    .small-link{font-size:11px;color:#ff7c88;font-weight:900}
+    .small-link:hover{text-decoration:underline}
+    .empty{display:none;color:var(--muted);padding:25px;text-align:center;border:1px dashed var(--line);border-radius:15px}
+    .feature-panel{background:linear-gradient(110deg,#270a10,#151116 60%,#101014);border:1px solid #6b2029;border-radius:25px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+    .feature-panel h3{font-size:25px;margin:0 0 7px}.feature-panel p{color:#c2b8bb;margin:0;max-width:650px;font-size:14px}
+    .feature-panel .btn{white-space:nowrap}
+    .channel{background:#111116;border:1px solid #34343c;border-radius:25px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;overflow:hidden}
+    .channel:after{content:"WA";position:absolute;right:180px;top:-40px;font-size:180px;font-weight:1000;color:#ffffff05;pointer-events:none}
+    .channel-copy{position:relative;z-index:1}.channel h2{font-size:32px}.channel p{color:var(--muted);margin:10px 0 0}
+    .wa-icon{width:54px;height:54px;border-radius:17px;background:#20c8751b;color:#42e394;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+    .channel .btn{position:relative;z-index:1;background:var(--green);color:#06150d;white-space:nowrap}
+    .channel .btn:hover{background:#48e99a;transform:translateY(-2px)}
+    footer{padding:28px 0;border-top:1px solid #ffffff12;color:#85858e;font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-brand{color:white;font-weight:950}
+    .disclaimer{font-size:11px;color:#777780;margin-top:12px;max-width:800px}
+    .mobile-menu{display:none}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.cards{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:12px}.navlinks{gap:14px}}
+    @media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.nav{height:76px;padding:0 14px}.navlinks{display:none}.nav-cta{padding:10px 13px;font-size:12px}.hero{padding:62px 0 45px}h1{letter-spacing:-2.5px}.hero p{font-size:15px}.hero-art{min-height:250px}.orbit{width:245px}.playbox{width:115px;height:115px;font-size:48px;border-radius:27px}.tag-a{right:-3px;top:20px}.tag-b{left:-4px;bottom:18px}.tag-c{right:0}.stats-grid{padding:15px 0}.stat strong{font-size:17px}.stat span{font-size:9px}.cards{grid-template-columns:1fr}.card p{min-height:0}.feature-panel,.channel{display:block;padding:24px}.feature-panel .btn,.channel .btn{margin-top:20px}.channel h2{font-size:27px}section{padding:58px 0}.section-head{margin-bottom:22px}}
+  </style>
+
+  <style>
+    :root{
+      --bg:#f4f2f1; --panel:#ffffff; --panel2:#ece9e8; --red:#790d1c;
+      --red2:#a51b2b; --white:#171416; --muted:#696367; --line:#ded8d9;
+      --green:#790d1c; --radius:8px; --shadow:0 18px 45px rgba(28,8,12,.10);
+    }
+    body{background:#f4f2f1;color:#171416}
+    header{background:rgba(255,255,255,.94);border-bottom:1px solid #ded8d9}
+    .brand{color:#171416}
+    .brand small{color:#716a6d}
+    .navlinks{color:#3c3639}
+    .navlinks a:hover{color:#790d1c}
+    .nav-cta,.btn-red{background:#790d1c;color:#fff;box-shadow:none;border-radius:5px}
+    .nav-cta:hover,.btn-red:hover{background:#a51b2b}
+    .hero{background:#111012;color:#fff;padding:90px 0 82px}
+    .hero:after{opacity:.07;background-size:54px 54px}
+    .hero-grid{display:block;text-align:center;max-width:900px}
+    .hero-grid>div:first-child{display:flex;flex-direction:column;align-items:center}
+    .eyebrow{color:#f0c5ca;background:#790d1c30;border:1px solid #a51b2b;padding:8px 15px;border-radius:3px}
+    h1{font-size:clamp(48px,8vw,92px);letter-spacing:-4px;line-height:.94;margin:28px 0 22px;text-align:center}
+    h1 span{color:#a51b2b}
+    .hero p{color:#d1cdd0;text-align:center;margin:0 auto 30px;max-width:680px}
+    .hero-actions{justify-content:center}
+    .btn-outline{border:1px solid #aaa1a4;background:transparent;color:#fff;border-radius:5px}
+    .btn-outline:hover{border-color:#a51b2b;background:#790d1c30}
+    .hero-note{color:#aaa2a6;text-align:center}
+    .hero-art{display:none}
+    .stats{background:#fff;border-color:#ded8d9}
+    .stats-grid{max-width:850px;margin:auto}
+    .stat{border-color:#e5dfe0}
+    .stat strong{color:#171416}
+    .stat span{color:#777075}
+    section{padding:82px 0}
+    #servicios{background:#f4f2f1}
+    .section-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto 34px;max-width:760px}
+    .section-head p{color:#696367;max-width:620px;margin:14px auto 0}
+    .kicker{color:#790d1c}
+    h2{color:#171416}
+    .tools{justify-content:center;max-width:900px;margin:0 auto 28px}
+    .search{background:#fff;border:1px solid #d8d1d3;color:#171416;border-radius:5px;max-width:350px}
+    .search:focus{border-color:#790d1c}
+    .filter{background:#fff;color:#4b4448;border:1px solid #d8d1d3;border-radius:4px}
+    .filter.active,.filter:hover{background:#790d1c;border-color:#790d1c;color:#fff}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:960px;margin:0 auto}
+    .card{background:#fff;color:#171416;border:1px solid #ded8d9;border-radius:8px;padding:26px;box-shadow:0 8px 24px rgba(25,10,14,.045);text-align:center}
+    .card:hover{transform:translateY(-5px);border-color:#9b2735;box-shadow:0 18px 35px rgba(40,10,18,.11)}
+    .card:before{background:#790d1c08}
+    .card-top{justify-content:center;flex-direction:column;margin-bottom:18px}
+    .service-icon{background:#790d1c;color:#fff;border-radius:5px}
+    .pill{color:#790d1c;border:1px solid #c99aa0;border-radius:3px}
+    .card h3{color:#171416;font-size:22px}
+    .card p{color:#696367;min-height:0}
+    .price-lines{text-align:left;border-top:1px solid #eee8e9}
+    .price-line{color:#61595d}
+    .price-line strong{color:#790d1c}
+    .card-foot{justify-content:center;flex-wrap:wrap;border-top:1px solid #f0ebec;padding-top:12px}
+    .small-link{color:#790d1c}
+    .empty{color:#696367;border-color:#cfc6c9}
+    .feature-panel{background:#790d1c;color:#fff;border:1px solid #790d1c;border-radius:8px;text-align:center;display:flex;flex-direction:column;align-items:center;padding:42px 32px}
+    .feature-panel .kicker{color:#f1cbd0}
+    .feature-panel h3{font-size:30px}
+    .feature-panel p{color:#f0dfe2;max-width:700px}
+    .feature-panel .btn{background:#fff;color:#790d1c;border-radius:4px}
+    .feature-panel .btn:hover{background:#f1e6e8}
+    #canal{background:#fff}
+    .channel{background:#111012;color:#fff;border:1px solid #111012;border-radius:8px;display:flex;flex-direction:column;text-align:center;align-items:center;padding:42px}
+    .channel-copy{display:flex;flex-direction:column;align-items:center}
+    .channel h2{color:#fff}
+    .channel p{color:#c8c1c4}
+    .channel .kicker{color:#d88d96}
+    .wa-icon{background:#790d1c;color:#fff;border-radius:5px}
+    .channel .btn{background:#790d1c;color:#fff;border-radius:4px}
+    .channel .btn:hover{background:#a51b2b}
+    footer{background:#fff;border-top:1px solid #ded8d9;color:#696367}
+    .footer-brand{color:#790d1c}
+    .disclaimer{color:#827a7e}
+    @media(max-width:600px){
+      .hero{padding:70px 0 62px}
+      h1{letter-spacing:-2.5px}
+      .cards{grid-template-columns:1fr}
+      .section-head{align-items:center;text-align:center}
+      .channel{padding:30px 22px}
+      .feature-panel{padding:30px 22px}
+      .tools{gap:7px}
+      .filter{padding:9px 11px}
+      .brand-logo{width:56px;height:56px;flex-basis:56px}
+      .brand{font-size:15px;gap:10px}
+      .brand small{font-size:8px;letter-spacing:1.5px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio" aria-label="TvDigital5Saltos, inicio">
+        <img class="brand-logo" src="tv-digital-saltos.jpg" alt="Logo TvDigital5Saltos">
+        <span>TvDigital5Saltos<small>ENTRETENIMIENTO DIGITAL</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a><a href="#panel">Panel reseller</a><a href="#canal">Canal WhatsApp</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/542994737421" target="_blank" rel="noopener">Consultar </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>TODO LO QUE<br>TE GUSTA. <span>EN UN SOLO LUGAR.</span></h1>
+          <p>Streaming, televisión, diseño y herramientas digitales. Explorá los servicios de TvDigital5Saltos y consultá por WhatsApp para conocer disponibilidad y activar el tuyo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#servicios">Explorar servicios <span></span></a>
+            <a class="btn btn-outline" href="https://wa.me/542994737421" target="_blank" rel="noopener">Hablar por WhatsApp </a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit"><div class="playbox">▶</div></div>
+          <div class="float-tag tag-a">🎬 STREAMING</div>
+          <div class="float-tag tag-b">⚡ ACTIVACIÓN RÁPIDA</div>
+          <div class="float-tag tag-c">TV DIGITAL · 5 SALTOS</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong>10+</strong><span>Opciones digitales</span></div>
+        <div class="stat"><strong>30 días</strong><span>Planes renovables disponibles</span></div>
+        <div class="stat"><strong>WhatsApp</strong><span>Atención directa</span></div>
+      </div>
+    </div>
+
+    <section id="servicios">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Catálogo digital</div><h2>Encontrá tu próximo<br>servicio favorito.</h2></div>
+          <p>Conocé qué incluye cada opción y revisá los precios publicados. La disponibilidad puede variar: consultanos antes de realizar tu pedido.</p>
+        </div>
+        <div class="tools">
+          <input class="search" id="search" type="search" placeholder="Buscar un servicio..." aria-label="Buscar un servicio">
+          <button class="filter active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="streaming">Streaming</button>
+          <button class="filter" data-filter="tv">TV</button>
+          <button class="filter" data-filter="diseno">Diseño</button>
+          <button class="filter" data-filter="reventa">Reventa</button>
+        </div>
+
+        <div class="cards" id="cards">
+          <article class="card" data-category="reventa" data-search="panel reseller créditos activaciones dispositivos revendedores">
+            <div class="card-top"><div class="service-icon">🚀</div><span class="pill">Para revendedores</span></div>
+            <h3>Panel todo en uno</h3>
+            <p>Un panel con múltiples servicios para gestionar activaciones y ofrecer más opciones a tus clientes. Permite hasta 5 dispositivos, créditos acumulables y activaciones rápidas.</p>
+            <div class="price-lines">
+              <div class="price-line"><span>15 créditos</span><strong>$10.000</strong></div>
+              <div class="price-line"><span>25 créditos</span><strong>$15.000</strong></div>
+              <div class="price-line"><span>35 créditos</span><strong>$19.000</strong></div>
+              <div class="price-line"><span>50 créditos</span><strong>$25.000</strong></div>
+              <div class="price-line"><span>100 créditos</span><strong>$45.000</strong></div>
+              <div class="price-line"><span>200 créditos</span><strong>$80.000</strong></div>
+              <div class="price-line"><span>300 créditos</span><strong>$105.000</strong></div>
+              <div class="price-line"><span>500 créditos</span><strong>$150.000</strong></div>
+            </div>
+            <div class="card-foot"><span class="small-link">Mínimo mensual: 15 créditos · Panel mensual</span><a class="small-link" href="https://licencias.cinetyx.com/" target="_blank" rel="noopener">Ver panel </a></div>
+          </article>
+
+          <article class="card" data-category="streaming" data-search="disney hulu premium espn perfil cuenta completa">
+            <div class="card-top"><div class="service-icon">✨</div><span class="pill">30 días</span></div>
+            <h3>Disney+ / Hulu</h3>
+            <p>Elegí entre opciones de 1 perfil o cuenta completa. Disney Hulu no incluye ESPN; Disney Premium incluye ESPN, aunque los eventos en vivo no están garantizados.</p>
+            <div class="price-lines">
+              <div class="price-line"><span>1 perfil · Disney Hulu</span><strong>$6.000</strong></div>
+              <div class="price-line"><span>1 perfil · Disney Premium</span><strong>$7.500</strong></div>
+              <div class="price-line"><span>Cuenta completa · Hulu</span><strong>$15.000</strong></div>
+            </div>
+            <div class="card-foot"><span class="small-link">Planes por 30 días</span><a class="small-link" href="https://wa.me/542994737421" target="_blank" rel="noopener">Consultar </a></div>
+          </article>
+
+          <article class="card" data-category="diseno" data-search="picsart seis meses edicion diseño">
+            <div class="card-top"><div class="service-icon">🖼️</div><span class="pill">6 meses</span></div>
+            <h3>Picsart</h3>
+            <p>Herramienta para crear y editar imágenes, sumar efectos y darle estilo a tus diseños y publicaciones.</p>
+            <div class="price-lines"><div class="price-line"><span>Plan por 6 meses</span><strong>$25.000</strong></div></div>
+            <div class="card-foot"><span class="small-link">Consultá disponibilidad</span><a class="small-link" href="https://wa.me/542994737421" target="_blank" rel="noopener">Consultar </a></div>
+          </article>
+
+          <article class="card" data-category="tv" data-search="titanio tv canales peliculas series futbol deportes vivo android smart tv fire tv">
+            <div class="card-top"><div class="service-icon">📺</div><span class="pill">Demo gratis 2 hs</span></div>
+            <h3>Titanio TV</h3>
+            <p>Servicio de TV con más de 500 canales en vivo, más de 2.400 películas, más de 300 series, contenidos deportivos y una sección para adultos (18+). Compatible con Android, TV Box, Android TV, Smart TV y Fire TV. Se anuncia para conexiones desde 3 Mbps.</p>
+            <div class="price-lines">
+              <div class="price-line"><span>Precio cliente</span><strong>$10.000</strong></div>
+              <div class="price-line"><span>Downloader</span><strong>3360281</strong></div>
+              <div class="price-line"><span>PIN adultos</span><strong>1625</strong></div>
+            </div>
+            <div class="card-foot"><a class="small-link" href="https://aftv.news/3360281" target="_blank" rel="noopener">Guía / Downloader </a><a class="small-link" href="https://wa.me/542994737421" target="_blank" rel="noopener">Consultar </a></div>
+          </article>
+
+          <article class="card" data-category="streaming" data-search="combo reels dramabox freereels netshort reelshort cuatro apps dispositivos">
+            <div class="card-top"><div class="service-icon">🎞️</div><span class="pill">Combo x4</span></div>
+            <h3>Combo Reels</h3>
+            <p>Cuatro aplicaciones de dramas, romances y entretenimiento: DramaBox, FreeReels, NetShort y ReelShort. Incluye 5 dispositivos por cada app.</p>
+            <div class="price-lines">
+              <div class="price-line"><span>30 días · renovable</span><strong>$15.000</strong></div>
+              <div class="price-line"><span>Precio anterior publicado</span><strong><s>$20.000</s></strong></div>
+            </div>
+            <div class="card-foot"><span class="small-link">4 aplicaciones, un precio</span><a class="small-link" href="https://wa.me/542994737421" target="_blank" rel="noopener">Pedir combo </a></div>
+          </article>
+
+          <article class="card" data-category="streaming" data-search="netflix original perfil compartido perfil extra personal">
+            <div class="card-top"><div class="service-icon">▶</div><span class="pill">Streaming</span></div>
+            <h3>Netflix</h3>
+            <p>Opciones de perfil compartido o perfil extra, que se describe como el único perfil de la cuenta para uso personal.</p>
+            <div class="price-lines">
+              <div class="price-line"><span>Perfil compartido</span><strong>$8.500</strong></div>
+              <div class="price-line"><span>Perfil extra · personal</span><strong>$10.500</strong></div>
+            </div>
+            <div class="card-foot"><span class="small-link">Consultá por Netflix Original</span><a class="small-link" href="https://wa.me/542994737421" target="_blank" rel="noopener">Consultar </a></div>
+          </article>
+
+          <article class="card" data-category="diseno" data-search="canva pro diseño plantillas premium edición kit marca mail garantía">
+            <div class="card-top"><div class="service-icon">🎨</div><span class="pill">Entrega inmediata</span></div>
+            <h3>Canva Pro</h3>
+            <p>Acceso a funciones PRO, plantillas premium y herramientas de edición. La activación se realiza mediante invitación por mail. Ideal para diseños, redes, emprendimientos y estudio. Garantía durante el período contratado.</p>
+            <div class="price-lines">
+              <div class="price-line"><span>1 mes</span><strong>$2.000</strong></div>
+              <div class="price-line"><span>2 meses</span><strong>$3.000</strong></div>
+              <div class="price-line"><span>3 meses</span><strong>$4.000</strong></div>
+              <div class="price-line"><span>6 meses</span><strong>$5.000</strong></div>
+              <div class="price-line"><span>12 meses</span><strong>$8.000</strong></div>
+            </div>
+            <div class="card-foot"><span class="small-link">Planes renovables</span><a class="small-link" href="https://wa.me/542994737421" target="_blank" rel="noopener">Solicitar </a></div>
+          </article>
+        </div>
+        <div class="empty" id="empty">No encontramos servicios con esa búsqueda.</div>
+      </div>
+    </section>
+
+    <section id="panel" style="padding-top:0">
+      <div class="wrap">
+        <div class="feature-panel">
+          <div><div class="kicker">¿Querés revender?</div><h3>Tu próximo paso puede empezar acá.</h3><p>Accedé al panel de licencias para conocer las aplicaciones premium disponibles. El panel ofrece activaciones rápidas, créditos acumulables y herramientas pensadas para revendedores. La recarga mínima mensual publicada es de 15 créditos.</p></div>
+          <a class="btn btn-red" href="https://licencias.cinetyx.com/" target="_blank" rel="noopener">Ingresar al panel </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="canal">
+      <div class="wrap">
+        <div class="channel">
+          <div class="channel-copy">
+            <div class="wa-icon">◉</div>
+            <div class="kicker">Novedades y promociones</div>
+            <h2>Sumate al canal de WhatsApp.</h2>
+            <p>SeguÍ el canal de Diego Zuñiga TvDigital5Saltos para enterarte de novedades, servicios y promociones.</p>
+          </div>
+          <a class="btn" href="https://whatsapp.com/channel/0029VbD6B1cC6Zvbc7XWau2R" target="_blank" rel="noopener">Seguir el canal </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row"><span class="footer-brand">TvDigital5Saltos</span><span>Consultas: <a href="https://wa.me/542994737421" target="_blank" rel="noopener">WhatsApp +54 9 299 473-7421 </a></span><span>© <span id="year"></span> TvDigital5Saltos</span></div>
+      <p class="disclaimer">Los nombres de marcas y aplicaciones pertenecen a sus respectivos titulares. TvDigital5Saltos presenta la información y los precios compartidos por el vendedor; consultá disponibilidad, condiciones, compatibilidad y vigencia antes de contratar. La publicación no implica afiliación ni respaldo oficial de las marcas mencionadas.</p>
+    </div>
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.card')];
+    const filters = [...document.querySelectorAll('.filter')];
+    const empty = document.getElementById('empty');
+    let category = 'todos';
+    function updateCards(){
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesCategory = category === 'todos' || card.dataset.category === category;
+        const matchesTerm = (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(term);
+        const show = matchesCategory && matchesTerm;
+        card.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    search.addEventListener('input', updateCards);
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      category = btn.dataset.filter;
+      filters.forEach(item => item.classList.toggle('active', item === btn));
+      updateCards();
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
