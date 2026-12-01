@@ -2,7 +2,7 @@
 
 ## Editar precios o servicios
 
-Abrí `index.html` y buscá el nombre del servicio o el precio que quieras modificar. Guardá los cambios y volvé a subir el archivo al repositorio.
+Abrir `index.html` y buscar el nombre del servicio o el precio que quieras modificar. Guardar los cambios y volver a subir el archivo al repositorio
 
 ## Enlaces configurados
 
