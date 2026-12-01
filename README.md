@@ -1,16 +1,4 @@
-# TvDigital5Saltos
 
-Sitio web estático, adaptable a celulares y listo para publicar con GitHub Pages.
-
-## Publicarlo con GitHub
-
-1. Entrá a https://github.com/ e iniciá sesión.
-2. Creá un repositorio nuevo llamado `TvDigital5Saltos` (puede ser público).
-3. Subí el archivo `index.html` de esta carpeta a la raíz del repositorio.
-4. Abrí **Settings → Pages**.
-5. En **Build and deployment**, elegí **Deploy from a branch**.
-6. Seleccioná la rama `main` y la carpeta `/ (root)`, y guardá.
-7. Esperá unos minutos. GitHub te mostrará la dirección pública de tu página en esa misma sección.
 
 ## Editar precios o servicios
 
