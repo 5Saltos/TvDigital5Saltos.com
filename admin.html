@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin | TvDigital5Saltos</title>
+  <style>
+    :root {
+      --bg: #f4f2f1;
+      --card: #ffffff;
+      --dark: #111012;
+      --red: #790d1c;
+      --red2: #a51b2b;
+      --text: #171416;
+      --muted: #696367;
+      --line: #ded8d9;
+      --ok: #146c43;
+      --ok-bg: #d1e7dd;
+      --err: #842029;
+      --err-bg: #f8d7da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--red);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .topbar small { color: #c8c1c4; display: block; font-size: 12px; }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 28px auto 60px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(25, 10, 14, .04);
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    label { display: block; font-size: 12px; font-weight: 800; color: #3c3639; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d4cdcf;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .btn {
+      border: 0;
+      border-radius: 5px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: .18s;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red2); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-dark:hover { background: #29262a; }
+    .btn-light { background: #efeceb; color: var(--text); border: 1px solid #d5cecf; }
+    .btn-light:hover { background: #e4dfe0; }
+    .btn-danger { background: #b02a37; color: #fff; }
+    .btn-danger:hover { background: #8c1d28; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .price-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      background: #faf8f8;
+      padding: 8px;
+      border: 1px solid #ebe5e6;
+      border-radius: 5px;
+    }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .check-inline input { width: auto; }
+    .service-item {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      background: #fff;
+    }
+    .service-item h3 { margin: 0 0 4px; font-size: 17px; }
+    .service-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .service-prices { font-size: 12px; color: #3c3639; }
+    .status-msg {
+      padding: 11px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .status-msg.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #badbcc; }
+    .status-msg.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #f5c2c7; }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .price-row { grid-template-columns: 1fr 1fr; }
+      .service-item { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TvDigital5Saltos · Administración</h1>
+      <small id="authStatus">Verificando sesión...</small>
+    </div>
+    <div class="actions">
+      <a class="btn btn-light" href="index.html">Ver tienda</a>
+      <button class="btn btn-dark hidden" id="logoutBtn" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="status-msg" id="statusMsg"></div>
+
+    <!-- Login -->
+    <section class="card" id="loginSection">
+      <h2>Iniciar sesión de administrador</h2>
+      <form id="loginForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="emailInput">Correo electrónico</label>
+            <input id="emailInput" type="email" value="z_diego@rocketmail.com" required>
+          </div>
+          <div class="field">
+            <label for="passwordInput">Contraseña</label>
+            <input id="passwordInput" type="password" placeholder="Tu contraseña de Firebase" required>
+          </div>
+        </div>
+        <button class="btn btn-red" type="submit">Entrar al panel</button>
+      </form>
+    </section>
+
+    <!-- Panel CRUD -->
+    <section class="hidden" id="adminSection">
+      <div class="card">
+        <div class="actions" style="justify-content:space-between;margin-bottom:14px">
+          <h2 style="margin:0" id="formTitle">Nuevo servicio</h2>
+          <button class="btn btn-light" id="importSeedBtn" type="button">Importar 7 servicios iniciales</button>
+        </div>
+
+        <form id="serviceForm">
+          <input type="hidden" id="docIdInput">
+          <div class="grid-3">
+            <div class="field">
+              <label for="titleInput">Nombre del servicio</label>
+              <input id="titleInput" type="text" placeholder="Ej: Netflix" required>
+            </div>
+            <div class="field">
+              <label for="categoryInput">Categoría</label>
+              <select id="categoryInput">
+                <option value="streaming">streaming</option>
+                <option value="tv">tv</option>
+                <option value="diseno">diseno</option>
+                <option value="reventa">reventa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orderInput">Orden en catálogo</label>
+              <input id="orderInput" type="number" value="1" min="0" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="iconInput">Ícono / Emoji</label>
+              <input id="iconInput" type="text" value="✨" required>
+            </div>
+            <div class="field">
+              <label for="pillInput">Etiqueta (pill)</label>
+              <input id="pillInput" type="text" placeholder="Ej: 30 días" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="descriptionInput">Descripción</label>
+            <textarea id="descriptionInput" placeholder="Detalle del servicio, condiciones o compatibilidad..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="searchInput">Palabras clave de búsqueda (opcional)</label>
+            <input id="searchInput" type="text" placeholder="Ej: netflix perfil compartido extra">
+          </div>
+
+          <div class="field">
+            <label>Precios y opciones</label>
+            <div id="pricesContainer"></div>
+            <button class="btn btn-light" id="addPriceRowBtn" type="button">+ Agregar opción de precio</button>
+          </div>
+
+          <div class="actions" style="margin-top:18px">
+            <button class="btn btn-red" type="submit">Guardar servicio</button>
+            <button class="btn btn-light" id="resetFormBtn" type="button">Limpiar formulario</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Servicios guardados en Firestore</h2>
+        <div id="servicesList">Cargando...</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDocs, setDoc, deleteDoc, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Reemplazá apiKey, messagingSenderId y appId con los valores exactos de tu proyecto de Firebase
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "panel-administrativo-908dc.firebaseapp.com",
+      projectId: "panel-administrativo-908dc",
+      storageBucket: "panel-administrativo-908dc.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const statusMsg = document.getElementById("statusMsg");
+    const authStatus = document.getElementById("authStatus");
+    const loginSection = document.getElementById("loginSection");
+    const adminSection = document.getElementById("adminSection");
+    const loginForm = document.getElementById("loginForm");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const serviceForm = document.getElementById("serviceForm");
+    const formTitle = document.getElementById("formTitle");
+    const docIdInput = document.getElementById("docIdInput");
+    const titleInput = document.getElementById("titleInput");
+    const categoryInput = document.getElementById("categoryInput");
+    const orderInput = document.getElementById("orderInput");
+    const iconInput = document.getElementById("iconInput");
+    const pillInput = document.getElementById("pillInput");
+    const descriptionInput = document.getElementById("descriptionInput");
+    const searchInput = document.getElementById("searchInput");
+    const pricesContainer = document.getElementById("pricesContainer");
+    const addPriceRowBtn = document.getElementById("addPriceRowBtn");
+    const resetFormBtn = document.getElementById("resetFormBtn");
+    const servicesList = document.getElementById("servicesList");
+    const importSeedBtn = document.getElementById("importSeedBtn");
+
+    let cachedServices = [];
+
+    const SEED_SERVICES = [
+      {
+        id: "panel-todo-en-uno",
+        order: 1,
+        category: "reventa",
+        search: "panel reseller créditos activaciones dispositivos revendedores",
+        icon: "🚀",
+        pill: "Para revendedores",
+        title: "Panel todo en uno",
+        description: "Un panel con múltiples servicios para gestionar activaciones y ofrecer más opciones a tus clientes. Permite hasta 5 dispositivos, créditos acumulables y activaciones rápidas.",
+        prices: [
+          { label: "15 créditos", value: "$10.000", struck: false },
+          { label: "25 créditos", value: "$15.000", struck: false },
+          { label: "35 créditos", value: "$19.000", struck: false },
+          { label: "50 créditos", value: "$25.000", struck: false },
+          { label: "100 créditos", value: "$45.000", struck: false },
+          { label: "200 créditos", value: "$80.000", struck: false },
+          { label: "300 créditos", value: "$105.000", struck: false },
+          { label: "500 créditos", value: "$150.000", struck: false }
+        ],
+        links: [
+          { text: "Mínimo mensual: 15 créditos · Panel mensual", href: "" },
+          { text: "Ver panel", href: "https://licencias.cinetyx.com/", external: true }
+        ]
+      },
+      {
+        id: "disney-hulu",
+        order: 2,
+        category: "streaming",
+        search: "disney hulu premium espn perfil cuenta completa",
+        icon: "✨",
+        pill: "30 días",
+        title: "Disney+ / Hulu",
+        description: "Elegí entre opciones de 1 perfil o cuenta completa. Disney Hulu no incluye ESPN; Disney Premium incluye ESPN, aunque los eventos en vivo no están garantizados.",
+        prices: [
+          { label: "1 perfil · Disney Hulu", value: "$6.000", struck: false },
+          { label: "1 perfil · Disney Premium", value: "$7.500", struck: false },
+          { label: "Cuenta completa · Hulu", value: "$15.000", struck: false }
+        ],
+        links: [
+          { text: "Planes por 30 días", href: "" },
+          { text: "Consultar", href: "https://wa.me/542994737421", external: true }
+        ]
+      },
+      {
+        id: "picsart",
+        order: 3,
+        category: "diseno",
+        search: "picsart seis meses edicion diseño",
+        icon: "🖼️",
+        pill: "6 meses",
+        title: "Picsart",
+        description: "Herramienta para crear y editar imágenes, sumar efectos y darle estilo a tus diseños y publicaciones.",
+        prices: [
+          { label: "Plan por 6 meses", value: "$25.000", struck: false }
+        ],
+        links: [
+          { text: "Consultá disponibilidad", href: "" },
+          { text: "Consultar", href: "https://wa.me/542994737421", external: true }
+        ]
+      },
+      {
+        id: "titanio-tv",
+        order: 4,
+        category: "tv",
+        search: "titanio tv canales peliculas series futbol deportes vivo android smart tv fire tv",
+        icon: "📺",
+        pill: "Demo gratis 2 hs",
+        title: "Titanio TV",
+        description: "Servicio de TV con más de 500 canales en vivo, más de 2.400 películas, más de 300 series, contenidos deportivos y una sección para adultos (18+). Compatible con Android, TV Box, Android TV, Smart TV y Fire TV. Se anuncia para conexiones desde 3 Mbps.",
+        prices: [
+          { label: "Precio cliente", value: "$10.000", struck: false },
+          { label: "Downloader", value: "3360281", struck: false },
+          { label: "PIN adultos", value: "1625", struck: false }
+        ],
+        links: [
+          { text: "Guía / Downloader", href: "https://aftv.news/3360281", external: true },
+          { text: "Consultar", href: "https://wa.me/542994737421", external: true }
+        ]
+      },
+      {
+        id: "combo-reels",
+        order: 5,
+        category: "streaming",
+        search: "combo reels dramabox freereels netshort reelshort cuatro apps dispositivos",
+        icon: "🎞️",
+        pill: "Combo x4",
+        title: "Combo Reels",
+        description: "Cuatro aplicaciones de dramas, romances y entretenimiento: DramaBox, FreeReels, NetShort y ReelShort. Incluye 5 dispositivos por cada app.",
+        prices: [
+          { label: "30 días · renovable", value: "$15.000", struck: false },
+          { label: "Precio anterior publicado", value: "$20.000", struck: true }
+        ],
+        links: [
+          { text: "4 aplicaciones, un precio", href: "" },
+          { text: "Pedir combo", href: "https://wa.me/542994737421", external: true }
+        ]
+      },
+      {
+        id: "netflix",
+        order: 6,
+        category: "streaming",
+        search: "netflix original perfil compartido perfil extra personal",
+        icon: "▶",
+        pill: "Streaming",
+        title: "Netflix",
+        description: "Opciones de perfil compartido o perfil extra, que se describe como el único perfil de la cuenta para uso personal.",
+        prices: [
+          { label: "Perfil compartido", value: "$8.500", struck: false },
+          { label: "Perfil extra · personal", value: "$10.500", struck: false }
+        ],
+        links: [
+          { text: "Consultá por Netflix Original", href: "" },
+          { text: "Consultar", href: "https://wa.me/542994737421", external: true }
+        ]
+      },
+      {
+        id: "canva-pro",
+        order: 7,
+        category: "diseno",
+        search: "canva pro diseño plantillas premium edición kit marca mail garantía",
+        icon: "🎨",
+        pill: "Entrega inmediata",
+        title: "Canva Pro",
+        description: "Acceso a funciones PRO, plantillas premium y herramientas de edición. La activación se realiza mediante invitación por mail. Ideal para diseños, redes, emprendimientos y estudio. Garantía durante el período contratado.",
+        prices: [
+          { label: "1 mes", value: "$2.000", struck: false },
+          { label: "2 meses", value: "$3.000", struck: false },
+          { label: "3 meses", value: "$4.000", struck: false },
+          { label: "6 meses", value: "$5.000", struck: false },
+          { label: "12 meses", value: "$8.000", struck: false }
+        ],
+        links: [
+          { text: "Planes renovables", href: "" },
+          { text: "Solicitar", href: "https://wa.me/542994737421", external: true }
+        ]
+      }
+    ];
+
+    function showStatus(text, type = "ok") {
+      statusMsg.textContent = text;
+      statusMsg.className = `status-msg ${type}`;
+    }
+
+    function slugify(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || `servicio-${Date.now()}`;
+    }
+
+    function addPriceRow(price = { label: "", value: "", struck: false }) {
+      const row = document.createElement("div");
+      row.className = "price-row";
+      row.innerHTML = `
+        <input type="text" class="p-label" placeholder="Ej: 1 mes o 1 perfil" value="${price.label || ""}" required>
+        <input type="text" class="p-value" placeholder="Ej: $8.500" value="${price.value || ""}" required>
+        <label class="check-inline"><input type="checkbox" class="p-struck" ${price.struck ? "checked" : ""}> Tachado</label>
+        <button type="button" class="btn btn-light remove-row-btn">✕</button>
+      `;
+      row.querySelector(".remove-row-btn").addEventListener("click", () => {
+        if (pricesContainer.children.length > 1) row.remove();
+      });
+      pricesContainer.appendChild(row);
+    }
+
+    function resetForm() {
+      docIdInput.value = "";
+      formTitle.textContent = "Nuevo servicio";
+      serviceForm.reset();
+      orderInput.value = String(cachedServices.length + 1);
+      iconInput.value = "✨";
+      pricesContainer.innerHTML = "";
+      addPriceRow();
+    }
+
+    addPriceRowBtn.addEventListener("click", () => addPriceRow());
+    resetFormBtn.addEventListener("click", resetForm);
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        showStatus("Sesión iniciada correctamente.", "ok");
+      } catch (err) {
+        showStatus("Error al iniciar sesión: " + err.message, "err");
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      showStatus("Sesión cerrada.", "ok");
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        authStatus.textContent = `Conectado como ${user.email}`;
+        loginSection.classList.add("hidden");
+        adminSection.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        if (!pricesContainer.children.length) addPriceRow();
+        await loadServices();
+      } else {
+        authStatus.textContent = "Sin sesión activa";
+        loginSection.classList.remove("hidden");
+        adminSection.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    });
+
+    async function loadServices() {
+      try {
+        const q = query(collection(db, "servicios"), orderBy("order", "asc"));
+        const snap = await getDocs(q);
+        cachedServices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderServicesList();
+      } catch (err) {
+        showStatus("Error al leer servicios de Firestore: " + err.message, "err");
+      }
+    }
+
+    function renderServicesList() {
+      if (!cachedServices.length) {
+        servicesList.innerHTML = '<p style="color:var(--muted)">No hay servicios en Firestore todavía. Podés crear uno o tocar "Importar 7 servicios iniciales".</p>';
+        return;
+      }
+      servicesList.innerHTML = "";
+      cachedServices.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "service-item";
+        const pricesText = (item.prices || [])
+          .map(p => `${p.label}: ${p.struck ? "<s>" + p.value + "</s>" : p.value}`)
+          .join(" · ");
+        div.innerHTML = `
+          <div>
+            <h3>${item.icon || ""} ${item.title} <small style="color:var(--muted)">(#${item.order ?? "-"})</small></h3>
+            <div class="service-meta">Categoría: <strong>${item.category}</strong> · Pill: <strong>${item.pill}</strong></div>
+            <p style="margin:0 0 8px;font-size:13px;color:#4b4448">${item.description}</p>
+            <div class="service-prices">${pricesText}</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-light edit-btn">Editar</button>
+            <button type="button" class="btn btn-danger del-btn">Eliminar</button>
+          </div>
+        `;
+        div.querySelector(".edit-btn").addEventListener("click", () => fillFormForEdit(item));
+        div.querySelector(".del-btn").addEventListener("click", () => deleteService(item.id, item.title));
+        servicesList.appendChild(div);
+      });
+    }
+
+    function fillFormForEdit(item) {
+      docIdInput.value = item.id;
+      formTitle.textContent = `Editando: ${item.title}`;
+      titleInput.value = item.title || "";
+      categoryInput.value = item.category || "streaming";
+      orderInput.value = item.order ?? 1;
+      iconInput.value = item.icon || "✨";
+      pillInput.value = item.pill || "";
+      descriptionInput.value = item.description || "";
+      searchInput.value = item.search || "";
+      pricesContainer.innerHTML = "";
+      (item.prices && item.prices.length ? item.prices : [{ label: "", value: "", struck: false }])
+        .forEach(p => addPriceRow(p));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteService(id, title) {
+      if (!confirm(`¿Eliminar "${title}" de Firestore?`)) return;
+      try {
+        await deleteDoc(doc(db, "servicios", id));
+        showStatus(`Servicio "${title}" eliminado.`, "ok");
+        await loadServices();
+      } catch (err) {
+        showStatus("Error al eliminar: " + err.message, "err");
+      }
+    }
+
+    serviceForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prices = [...pricesContainer.querySelectorAll(".price-row")].map(row => ({
+        label: row.querySelector(".p-label").value.trim(),
+        value: row.querySelector(".p-value").value.trim(),
+        struck: row.querySelector(".p-struck").checked
+      })).filter(p => p.label && p.value);
+
+      if (!prices.length) {
+        showStatus("Agregá al menos una opción de precio con etiqueta y valor.", "err");
+        return;
+      }
+
+      const id = docIdInput.value || slugify(titleInput.value);
+      const existing = cachedServices.find(s => s.id === id);
+      const payload = {
+        order: Number(orderInput.value) || 1,
+        category: categoryInput.value,
+        icon: iconInput.value.trim() || "✨",
+        pill: pillInput.value.trim(),
+        title: titleInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        search: searchInput.value.trim() || `${titleInput.value.trim()} ${descriptionInput.value.trim()}`,
+        prices,
+        links: existing?.links || [
+          { text: "Consultá disponibilidad", href: "" },
+          { text: "Consultar", href: "https://wa.me/542994737421", external: true }
+        ]
+      };
+
+      try {
+        await setDoc(doc(db, "servicios", id), payload);
+        showStatus(`Servicio "${payload.title}" guardado en Firestore.`, "ok");
+        resetForm();
+        await loadServices();
+      } catch (err) {
+        showStatus("Error al guardar: " + err.message, "err");
+      }
+    });
+
+    importSeedBtn.addEventListener("click", async () => {
+      if (!confirm("¿Importar los 7 servicios iniciales a Firestore?")) return;
+      try {
+        for (const item of SEED_SERVICES) {
+          const { id, ...data } = item;
+          await setDoc(doc(db, "servicios", id), data);
+        }
+        showStatus("7 servicios iniciales importados correctamente.", "ok");
+        await loadServices();
+      } catch (err) {
+        showStatus("Error al importar servicios: " + err.message, "err");
+      }
+    });
+  </script>
+</body>
+</html>
