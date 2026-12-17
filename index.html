@@ -36,7 +36,6 @@
     html.no-scroll,
     html.no-scroll body{
       overflow:hidden !important;
-      height:100% !important;
       overscroll-behavior:none !important;
       touch-action:none !important;
     }
@@ -59,8 +58,7 @@
     .brand{display:flex;align-items:center;gap:13px;font-weight:950;letter-spacing:-.7px;margin-right:auto;color:#171416;min-width:0}
     .brand-logo{width:64px;height:64px;display:block;flex:0 0 64px;object-fit:cover;border-radius:50%;border:2px solid #790d1c;background:#000}
     .brand small{display:block;color:#716a6d;font-size:10px;letter-spacing:2px;font-weight:700;margin-top:-3px}
-    .navlinks{display:flex;gap:25px;color:#3c3639;font-size:13px;font-weight:700}
-    .navlinks a:hover{color:#790d1c}
+    .navlinks{display:none}
     .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
     .nav-login,.nav-admin-link{
       display:inline-flex;align-items:center;justify-content:center;
@@ -194,10 +192,10 @@
     .cart-badge{background:#fff;color:#790d1c;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:950}
 
     .cart-backdrop,.auth-backdrop{
-      position:fixed;top:0;left:0;right:0;bottom:0;
-      width:100%;height:100%;min-height:100dvh;
-      background:rgba(17,16,18,.62);
-      z-index:99999;display:none;align-items:center;justify-content:center;
+      position:fixed;inset:0;
+      width:100vw;height:100dvh;
+      background:rgba(17,16,18,.72);
+      z-index:999999;display:none;align-items:center;justify-content:center;
       padding:16px;overflow:hidden;touch-action:none;overscroll-behavior:none;
     }
     .cart-backdrop.open,.auth-backdrop.open{
@@ -211,8 +209,9 @@
       position:relative;margin:auto;
       background:#fff;color:#171416;width:min(460px,100%);max-height:90dvh;
       border-radius:10px;border:1px solid #ded8d9;
-      box-shadow:0 24px 60px rgba(0,0,0,.4);
+      box-shadow:0 24px 60px rgba(0,0,0,.45);
       display:flex;flex-direction:column;overflow:hidden;
+      pointer-events:auto;touch-action:auto;
       animation:modalPop .22s cubic-bezier(.22,1,.36,1) both;
     }
     @keyframes modalPop{
@@ -303,11 +302,7 @@
         <img class="brand-logo" src="tv-digital-saltos.jpg" alt="Logo TvDigital5Saltos">
         <span>TvDigital5Saltos<small>ENTRETENIMIENTO DIGITAL</small></span>
       </a>
-      <nav class="navlinks" aria-label="Navegación principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#panel">Panel reseller</a>
-        <a href="#canal">Canal WhatsApp</a>
-      </nav>
+      <nav class="navlinks" aria-label="Navegación principal"></nav>
       <div class="nav-actions">
         <a class="nav-admin-link" id="navAdminLink" href="#admin-servicios">Catálogo</a>
         <button class="nav-login" id="openAuthBtn" type="button">Iniciar sesión</button>
@@ -556,11 +551,31 @@
     const LOCAL_CATALOG_KEY = "tvdigital5saltos_catalogo_v1";
     const LOCAL_SESSION_KEY = "tvdigital5saltos_sesion_v1";
 
+    let savedScrollY = 0;
+    let scrollLocked = false;
+
     function lockPageScroll() {
+      if (scrollLocked) return;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      scrollLocked = true;
       document.documentElement.classList.add('no-scroll');
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
     }
+
     function unlockPageScroll() {
+      if (!scrollLocked) return;
+      scrollLocked = false;
       document.documentElement.classList.remove('no-scroll');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, savedScrollY);
     }
 
     const search = document.getElementById('search');
@@ -946,8 +961,8 @@
       transferFeedback.classList.remove('show');
       payTransferBtn.classList.remove('copied');
       payTransferBtn.textContent = `Pagar con transferencia (Copiar alias ${ALIAS_TRANSFERENCIA})`;
-      cartBackdrop.classList.add('open');
       lockPageScroll();
+      cartBackdrop.classList.add('open');
     }
     function closeCartModal() {
       cartBackdrop.classList.remove('open');
@@ -1064,6 +1079,7 @@
       authSubmitBtn.disabled = false;
       lockPageScroll();
       authBackdrop.classList.add('open');
+      setTimeout(() => authEmail?.focus(), 50);
     }
     function closeAuthModal() {
       authBackdrop.classList.remove('open');
@@ -1089,9 +1105,6 @@
 
     openAuthBtn.addEventListener('click', openAuthModal);
     closeAuthBtn.addEventListener('click', closeAuthModal);
-    authBackdrop.addEventListener('click', e => {
-      if (e.target === authBackdrop) closeAuthModal();
-    });
     tabLogin.addEventListener('click', () => setAuthMode('login'));
     tabRegister.addEventListener('click', () => setAuthMode('register'));
 
