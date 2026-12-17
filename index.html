@@ -39,18 +39,18 @@
     .wrap{width:min(1160px,calc(100% - 38px));margin:auto}
     .topline{height:5px;background:linear-gradient(90deg,#7e0712,#ed1c2e,#ff8c95)}
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #ded8d9}
-    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 20px}
-    .brand{display:flex;align-items:center;gap:13px;font-weight:950;letter-spacing:-.7px;margin-right:auto;color:#171416}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}
+    .brand{display:flex;align-items:center;gap:13px;font-weight:950;letter-spacing:-.7px;margin-right:auto;color:#171416;min-width:0}
     .brand-logo{width:64px;height:64px;display:block;flex:0 0 64px;object-fit:cover;border-radius:50%;border:2px solid #790d1c;background:#000}
     .brand small{display:block;color:#716a6d;font-size:10px;letter-spacing:2px;font-weight:700;margin-top:-3px}
     .navlinks{display:flex;gap:25px;color:#3c3639;font-size:13px;font-weight:700}
     .navlinks a:hover{color:#790d1c}
-    .nav-actions{display:flex;align-items:center;gap:10px}
-    .nav-login,.nav-admin-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:11px 14px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
+    .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .nav-login,.nav-admin-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:10px 14px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
     .nav-login:hover,.nav-admin-link:hover{border-color:#790d1c;color:#790d1c}
     .nav-admin-link{display:none;border-color:#790d1c;color:#790d1c}
     .nav-admin-link.show{display:inline-flex}
-    .nav-user{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:8px 11px;max-width:210px}
+    .nav-user{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:8px 11px;max-width:220px}
     .nav-user.show{display:inline-flex}
     .nav-user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .nav-logout{border:0;background:transparent;color:#790d1c;font-size:12px;font-weight:900;cursor:pointer;padding:0 2px;text-decoration:underline;flex-shrink:0}
@@ -99,7 +99,6 @@
     .small-link:hover{text-decoration:underline}
     .empty{display:none;color:#696367;padding:25px;text-align:center;border:1px dashed #cfc6c9;border-radius:8px;max-width:960px;margin:16px auto 0}
 
-    /* Panel de gestión de servicios */
     #admin-servicios{display:none;background:#fff;border-top:1px solid #ded8d9;border-bottom:1px solid #ded8d9}
     #admin-servicios.active{display:block}
     .admin-box{max-width:960px;margin:0 auto;background:#faf8f8;border:1px solid #ded8d9;border-radius:10px;padding:26px;box-shadow:0 10px 28px rgba(25,10,14,.05)}
@@ -204,12 +203,16 @@
       .admin-grid{grid-template-columns:1fr}
     }
     @media(max-width:600px){
+      body{padding-bottom:84px}
       .wrap{width:min(100% - 28px,1160px)}
-      .nav{height:76px;padding:0 14px}
-      .navlinks{display:none}
-      .nav-login,.nav-admin-link{padding:9px 10px;font-size:11px}
-      .nav-user{max-width:125px}
-      .nav-cta{padding:10px 12px;font-size:11px}
+      .nav{min-height:68px;padding:8px 12px;gap:8px;flex-wrap:wrap}
+      .navlinks,.nav-cta{display:none}
+      .brand{font-size:14px;gap:8px;margin-right:auto}
+      .brand-logo{width:44px;height:44px;flex-basis:44px}
+      .brand small{font-size:7.5px;letter-spacing:1.1px}
+      .nav-actions{gap:6px;flex:1 1 auto;justify-content:flex-end}
+      .nav-login,.nav-admin-link{padding:8px 10px;font-size:11px}
+      .nav-user{padding:6px 8px;font-size:11px;max-width:165px;gap:6px}
       .hero{padding:70px 0 62px}
       h1{letter-spacing:-2.5px}
       .hero p{font-size:15px}
@@ -220,9 +223,6 @@
       .feature-panel{padding:30px 22px}
       .tools{gap:7px}
       .filter{padding:9px 11px}
-      .brand-logo{width:56px;height:56px;flex-basis:56px}
-      .brand{font-size:15px;gap:10px}
-      .brand small{font-size:8px;letter-spacing:1.5px}
       .cart-fab{right:14px;bottom:14px;padding:11px 16px;font-size:12px}
       section{padding:58px 0}
     }
@@ -896,7 +896,6 @@
       transferFeedback.classList.add('show');
     });
 
-    // Elementos de sesión y administración
     const openAuthBtn = document.getElementById('openAuthBtn');
     const closeAuthBtn = document.getElementById('closeAuthBtn');
     const authBackdrop = document.getElementById('authBackdrop');
@@ -1027,7 +1026,6 @@
       applySessionUI(null);
     });
 
-    // Gestión de servicios (crear, editar, borrar)
     function showAdminStatus(msg, type = 'ok') {
       adminStatus.textContent = msg;
       adminStatus.className = `admin-status ${type}`;
@@ -1071,8 +1069,6 @@
           { text: "Consultar", href: "https://wa.me/542994737421", external: true }
         ];
       }
-      const tokens = clean.split(/\r?\n|\s*\|\s*(?=[^|]+\s*\|\s*https?:\/\/|[^|]+\s*\|\s*$)/);
-      // Soporta tanto "Texto | URL" por línea como "Texto1 | URL1 | Texto2 | URL2"
       const parts = clean.includes('\n')
         ? clean.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
         : splitLinkPairs(clean);
