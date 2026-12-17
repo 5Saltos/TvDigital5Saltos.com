@@ -307,9 +307,6 @@
       appId: "TU_APP_ID"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
     const search = document.getElementById('search');
     const cardsContainer = document.getElementById('cards');
     const filters = [...document.querySelectorAll('.filter')];
@@ -686,7 +683,10 @@
     renderServiceCards(SERVICIOS_RESPALDO);
 
     async function loadServicesFromFirestore() {
+      if (firebaseConfig.apiKey.startsWith("TU_")) return;
       try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
         const q = query(collection(db, "servicios"), orderBy("order", "asc"));
         const snap = await getDocs(q);
         if (!snap.empty) {
