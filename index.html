@@ -1300,8 +1300,7 @@
         dbInstance = getFirestore(app);
         const q = query(collection(dbInstance, "servicios"), orderBy("order", "asc"));
         const snap = await getDocs(q);
-        if (!snap.emp
-            ty) {
+        if (!snap.empty) {
           const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderServiceCards(docs);
           saveLocalCatalog(docs);
