@@ -35,7 +35,7 @@
     html{scroll-behavior:smooth}
     body{margin:0;background:#f4f2f1;color:#171416;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
     a{color:inherit;text-decoration:none}
-    button,input{font:inherit}
+    button,input,select,textarea{font:inherit}
     .wrap{width:min(1160px,calc(100% - 38px));margin:auto}
     .topline{height:5px;background:linear-gradient(90deg,#7e0712,#ed1c2e,#ff8c95)}
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #ded8d9}
@@ -46,11 +46,14 @@
     .navlinks{display:flex;gap:25px;color:#3c3639;font-size:13px;font-weight:700}
     .navlinks a:hover{color:#790d1c}
     .nav-actions{display:flex;align-items:center;gap:10px}
-    .nav-login{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:11px 14px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
-    .nav-login:hover{border-color:#790d1c;color:#790d1c}
-    .nav-user{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:8px 11px}
+    .nav-login,.nav-admin-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:11px 14px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
+    .nav-login:hover,.nav-admin-link:hover{border-color:#790d1c;color:#790d1c}
+    .nav-admin-link{display:none;border-color:#790d1c;color:#790d1c}
+    .nav-admin-link.show{display:inline-flex}
+    .nav-user{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:8px 11px;max-width:210px}
     .nav-user.show{display:inline-flex}
-    .nav-logout{border:0;background:transparent;color:#790d1c;font-size:12px;font-weight:900;cursor:pointer;padding:0 2px;text-decoration:underline}
+    .nav-user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .nav-logout{border:0;background:transparent;color:#790d1c;font-size:12px;font-weight:900;cursor:pointer;padding:0 2px;text-decoration:underline;flex-shrink:0}
     .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:5px;padding:12px 18px;font-weight:850;cursor:pointer;transition:.2s}
     .nav-cta,.btn-red{background:#790d1c;color:#fff}
     .nav-cta:hover,.btn-red:hover{background:#a51b2b;transform:translateY(-2px)}
@@ -95,6 +98,38 @@
     .small-link{font-size:11px;color:#790d1c;font-weight:900}
     .small-link:hover{text-decoration:underline}
     .empty{display:none;color:#696367;padding:25px;text-align:center;border:1px dashed #cfc6c9;border-radius:8px;max-width:960px;margin:16px auto 0}
+
+    /* Panel de gestión de servicios */
+    #admin-servicios{display:none;background:#fff;border-top:1px solid #ded8d9;border-bottom:1px solid #ded8d9}
+    #admin-servicios.active{display:block}
+    .admin-box{max-width:960px;margin:0 auto;background:#faf8f8;border:1px solid #ded8d9;border-radius:10px;padding:26px;box-shadow:0 10px 28px rgba(25,10,14,.05)}
+    .admin-top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #e6e0e1}
+    .admin-top-bar h3{margin:0;font-size:20px;color:#171416}
+    .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .admin-field{display:flex;flex-direction:column;gap:5px;text-align:left}
+    .admin-field.full{grid-column:1 / -1}
+    .admin-field label{font-size:12px;font-weight:800;color:#3c3639}
+    .admin-field input,.admin-field select,.admin-field textarea{width:100%;padding:10px 12px;border:1px solid #d8d1d3;border-radius:6px;background:#fff;color:#171416;font-size:13px;outline:none}
+    .admin-field input:focus,.admin-field select:focus,.admin-field textarea:focus{border-color:#790d1c}
+    .admin-field textarea{min-height:76px;resize:vertical}
+    .admin-hint{font-size:11px;color:#696367;margin-top:2px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn-secondary{background:#fff;color:#3c3639;border:1px solid #cfc6c9;border-radius:5px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer}
+    .btn-secondary:hover{border-color:#790d1c;color:#790d1c}
+    .admin-status{margin-top:12px;font-size:12px;font-weight:700;padding:10px 12px;border-radius:6px;display:none}
+    .admin-status.ok{display:block;background:#d1e7dd;color:#146c43;border:1px solid #badbcc}
+    .admin-status.err{display:block;background:#f8d7da;color:#842029;border:1px solid #f5c2c7}
+    .admin-list{margin-top:26px;display:grid;gap:10px}
+    .admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #ded8d9;border-radius:8px;padding:12px 15px}
+    .admin-row-info{display:flex;flex-direction:column;gap:2px}
+    .admin-row-info strong{font-size:14px;color:#171416}
+    .admin-row-info span{font-size:12px;color:#696367}
+    .admin-row-btns{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-edit{background:#fff;color:#790d1c;border:1px solid #790d1c;border-radius:5px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+    .btn-edit:hover{background:#790d1c;color:#fff}
+    .btn-delete{background:#fff;color:#991b1b;border:1px solid #e5b4b4;border-radius:5px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+    .btn-delete:hover{background:#991b1b;border-color:#991b1b;color:#fff}
+
     .feature-panel{background:#790d1c;color:#fff;border:1px solid #790d1c;border-radius:8px;padding:42px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
     .feature-panel .kicker{color:#f1cbd0}
     .feature-panel h3{font-size:30px;margin:0 0 7px}.feature-panel p{color:#f0dfe2;margin:0;max-width:700px;font-size:14px}
@@ -165,11 +200,15 @@
     .transfer-feedback.show{display:block}
     .wa-order-link{display:block;text-align:center;font-size:12px;font-weight:800;color:#790d1c;padding:6px;text-decoration:underline}
 
+    @media(max-width:760px){
+      .admin-grid{grid-template-columns:1fr}
+    }
     @media(max-width:600px){
       .wrap{width:min(100% - 28px,1160px)}
       .nav{height:76px;padding:0 14px}
       .navlinks{display:none}
-      .nav-login{padding:9px 10px;font-size:11px}
+      .nav-login,.nav-admin-link{padding:9px 10px;font-size:11px}
+      .nav-user{max-width:125px}
       .nav-cta{padding:10px 12px;font-size:11px}
       .hero{padding:70px 0 62px}
       h1{letter-spacing:-2.5px}
@@ -198,9 +237,12 @@
         <span>TvDigital5Saltos<small>ENTRETENIMIENTO DIGITAL</small></span>
       </a>
       <nav class="navlinks" aria-label="Navegación principal">
-        <a href="#servicios">Servicios</a><a href="#panel">Panel reseller</a><a href="#canal">Canal WhatsApp</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#panel">Panel reseller</a>
+        <a href="#canal">Canal WhatsApp</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-admin-link" id="navAdminLink" href="#admin-servicios">Gestionar catálogo</a>
         <button class="nav-login" id="openAuthBtn" type="button">Iniciar sesión</button>
         <div class="nav-user" id="userBadge">
           <span id="userEmailLabel"></span>
@@ -250,6 +292,71 @@
 
         <div class="cards" id="cards"></div>
         <div class="empty" id="empty">No encontramos servicios con esa búsqueda.</div>
+      </div>
+    </section>
+
+    <section id="admin-servicios">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:22px">
+          <div><div class="kicker">Gestión de catálogo</div><h2>Agregar, editar o borrar<br>servicios y productos.</h2></div>
+          <p>Modificá precios, categorías, descripciones o eliminá servicios que ya no estén disponibles.</p>
+        </div>
+
+        <div class="admin-box">
+          <div class="admin-top-bar">
+            <h3 id="adminFormTitle">Nuevo servicio / producto</h3>
+            <button type="button" class="btn-secondary" id="resetAdminFormBtn">+ Nuevo servicio</button>
+          </div>
+
+          <form id="serviceForm">
+            <input type="hidden" id="editServiceId">
+            <div class="admin-grid">
+              <div class="admin-field">
+                <label for="svcTitle">Nombre del servicio o producto</label>
+                <input id="svcTitle" type="text" placeholder="Ej: Spotify Duo" required>
+              </div>
+              <div class="admin-field">
+                <label for="svcCategory">Categoría</label>
+                <select id="svcCategory" required>
+                  <option value="streaming">Streaming</option>
+                  <option value="tv">TV</option>
+                  <option value="diseno">Diseño</option>
+                  <option value="reventa">Reventa</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="svcIcon">Ícono o emoji</label>
+                <input id="svcIcon" type="text" value="✨" maxlength="6">
+              </div>
+              <div class="admin-field">
+                <label for="svcPill">Etiqueta superior</label>
+                <input id="svcPill" type="text" placeholder="Ej: 30 días, Entrega inmediata">
+              </div>
+              <div class="admin-field full">
+                <label for="svcDescription">Descripción</label>
+                <textarea id="svcDescription" placeholder="Detallá qué incluye el servicio, dispositivos, condiciones, etc." required></textarea>
+              </div>
+              <div class="admin-field full">
+                <label for="svcPrices">Precios / opciones (una por línea)</label>
+                <textarea id="svcPrices" placeholder="Ej:&#10;1 perfil · 30 días | $6.500&#10;Cuenta completa | $12.000&#10;Precio anterior | ~$15.000~" required></textarea>
+                <span class="admin-hint">Formato: <code>Etiqueta | $Precio</code>. Si ponés <code>~</code> antes y después del precio (ej: <code>~$15.000~</code>), se muestra tachado y no se suma al carrito.</span>
+              </div>
+              <div class="admin-field full">
+                <label for="svcLinks">Enlaces o notas al pie (opcional, uno por línea)</label>
+                <input id="svcLinks" type="text" placeholder="Ej: Planes renovables | | Consultar | https://wa.me/542994737421">
+                <span class="admin-hint">Separados por coma o salto de línea usando <code>Texto | URL</code> (dejá la URL vacía si es solo texto).</span>
+              </div>
+            </div>
+
+            <div class="admin-actions">
+              <button type="submit" class="btn btn-red" id="saveServiceBtn">Guardar servicio</button>
+              <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none">Cancelar edición</button>
+            </div>
+            <div class="admin-status" id="adminStatus"></div>
+          </form>
+
+          <div class="admin-list" id="adminServiceList"></div>
+        </div>
       </div>
     </section>
 
@@ -348,16 +455,28 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth,
+      setPersistence,
+      browserLocalPersistence,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    const firebaseConfig = {
+    const backendConfig = {
       apiKey: "AIzaSyC7t6WTWMdwjHlfubmOPcLI3MYqAjviTy0",
       authDomain: "panel-administrativo-908dc.firebaseapp.com",
       projectId: "panel-administrativo-908dc",
@@ -367,15 +486,21 @@
       measurementId: "G-TJERM4B466"
     };
 
+    const LOCAL_CATALOG_KEY = "tvdigital5saltos_catalogo_v1";
+    const LOCAL_SESSION_KEY = "tvdigital5saltos_sesion_v1";
+
     const search = document.getElementById('search');
     const cardsContainer = document.getElementById('cards');
     const filters = [...document.querySelectorAll('.filter')];
     const empty = document.getElementById('empty');
     let category = 'todos';
     let cards = [];
+    let catalogItems = [];
 
     const SERVICIOS_RESPALDO = [
       {
+        id: "panel-todo-en-uno",
+        order: 1,
         category: "reventa",
         search: "panel reseller créditos activaciones dispositivos revendedores",
         icon: "🚀",
@@ -398,6 +523,8 @@
         ]
       },
       {
+        id: "disney-hulu",
+        order: 2,
         category: "streaming",
         search: "disney hulu premium espn perfil cuenta completa",
         icon: "✨",
@@ -415,6 +542,8 @@
         ]
       },
       {
+        id: "picsart",
+        order: 3,
         category: "diseno",
         search: "picsart seis meses edicion diseño",
         icon: "🖼️",
@@ -430,6 +559,8 @@
         ]
       },
       {
+        id: "titanio-tv",
+        order: 4,
         category: "tv",
         search: "titanio tv canales peliculas series futbol deportes vivo android smart tv fire tv",
         icon: "📺",
@@ -447,6 +578,8 @@
         ]
       },
       {
+        id: "combo-reels",
+        order: 5,
         category: "streaming",
         search: "combo reels dramabox freereels netshort reelshort cuatro apps dispositivos",
         icon: "🎞️",
@@ -463,6 +596,8 @@
         ]
       },
       {
+        id: "netflix",
+        order: 6,
         category: "streaming",
         search: "netflix original perfil compartido perfil extra personal",
         icon: "▶",
@@ -479,6 +614,8 @@
         ]
       },
       {
+        id: "canva-pro",
+        order: 7,
         category: "diseno",
         search: "canva pro diseño plantillas premium edición kit marca mail garantía",
         icon: "🎨",
@@ -507,13 +644,31 @@
         .replace(/"/g, "&quot;");
     }
 
+    function saveLocalCatalog(items) {
+      try {
+        localStorage.setItem(LOCAL_CATALOG_KEY, JSON.stringify(items));
+      } catch (_) {}
+    }
+
+    function loadLocalCatalog() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CATALOG_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
     function renderServiceCards(items) {
+      catalogItems = items;
       cardsContainer.innerHTML = "";
       items.forEach(item => {
         const article = document.createElement("article");
         article.className = "card";
         article.dataset.category = item.category || "streaming";
-        article.dataset.search = item.search || `${item.title} ${item.description}`;
+        article.dataset.search = item.search || `${item.title} ${item.description} ${item.category}`;
 
         const pricesHtml = (item.prices || []).map(p => {
           const valHtml = p.struck ? `<s>${escapeHtml(p.value)}</s>` : escapeHtml(p.value);
@@ -541,6 +696,7 @@
       cards = [...document.querySelectorAll('.card')];
       attachCartButtonsToCards();
       updateCards();
+      renderAdminList();
     }
 
     function updateCards() {
@@ -578,7 +734,7 @@
     const sendWaOrder = document.getElementById('sendWaOrder');
 
     function parsePrice(str) {
-      const digits = str.replace(/[^\d]/g, '');
+      const digits = String(str || '').replace(/[^\d]/g, '');
       return digits ? parseInt(digits, 10) : 0;
     }
 
@@ -740,8 +896,7 @@
       transferFeedback.classList.add('show');
     });
 
-    renderServiceCards(SERVICIOS_RESPALDO);
-
+    // Elementos de sesión y administración
     const openAuthBtn = document.getElementById('openAuthBtn');
     const closeAuthBtn = document.getElementById('closeAuthBtn');
     const authBackdrop = document.getElementById('authBackdrop');
@@ -755,9 +910,48 @@
     const userBadge = document.getElementById('userBadge');
     const userEmailLabel = document.getElementById('userEmailLabel');
     const logoutUserBtn = document.getElementById('logoutUserBtn');
+    const navAdminLink = document.getElementById('navAdminLink');
+    const adminSection = document.getElementById('admin-servicios');
+
+    const serviceForm = document.getElementById('serviceForm');
+    const adminFormTitle = document.getElementById('adminFormTitle');
+    const editServiceId = document.getElementById('editServiceId');
+    const svcTitle = document.getElementById('svcTitle');
+    const svcCategory = document.getElementById('svcCategory');
+    const svcIcon = document.getElementById('svcIcon');
+    const svcPill = document.getElementById('svcPill');
+    const svcDescription = document.getElementById('svcDescription');
+    const svcPrices = document.getElementById('svcPrices');
+    const svcLinks = document.getElementById('svcLinks');
+    const saveServiceBtn = document.getElementById('saveServiceBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const resetAdminFormBtn = document.getElementById('resetAdminFormBtn');
+    const adminStatus = document.getElementById('adminStatus');
+    const adminServiceList = document.getElementById('adminServiceList');
 
     let authMode = 'login';
     let authInstance = null;
+    let dbInstance = null;
+    let currentUser = null;
+
+    function applySessionUI(email) {
+      currentUser = email ? { email } : null;
+      if (email) {
+        openAuthBtn.style.display = 'none';
+        userBadge.classList.add('show');
+        userEmailLabel.textContent = email;
+        navAdminLink.classList.add('show');
+        adminSection.classList.add('active');
+        renderAdminList();
+      } else {
+        openAuthBtn.style.display = 'inline-flex';
+        userBadge.classList.remove('show');
+        userEmailLabel.textContent = '';
+        navAdminLink.classList.remove('show');
+        adminSection.classList.remove('active');
+        resetServiceForm();
+      }
+    }
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -774,6 +968,17 @@
       authMsg.className = `auth-msg ${type}`;
     }
 
+    function friendlyAuthError(err) {
+      const code = err?.code || '';
+      if (code.includes('invalid-email')) return 'Ingresá un correo electrónico válido.';
+      if (code.includes('email-already-in-use')) return 'Ya existe una cuenta registrada con ese correo.';
+      if (code.includes('weak-password')) return 'La contraseña debe tener al menos 6 caracteres.';
+      if (code.includes('user-not-found') || code.includes('invalid-credential') || code.includes('wrong-password')) {
+        return 'Correo o contraseña incorrectos.';
+      }
+      return 'No se pudo completar la operación. Revisá tus datos e intentá de nuevo.';
+    }
+
     openAuthBtn.addEventListener('click', () => {
       setAuthMode('login');
       authBackdrop.classList.add('open');
@@ -787,59 +992,326 @@
 
     userAuthForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!authInstance) {
-        showAuthMsg('No se pudo inicializar el servicio de cuentas.', 'err');
-        return;
-      }
       const email = authEmail.value.trim();
       const pass = authPassword.value;
-      try {
-        if (authMode === 'register') {
-          await createUserWithEmailAndPassword(authInstance, email, pass);
-          showAuthMsg('Cuenta creada e iniciaste sesión.', 'ok');
-        } else {
-          await signInWithEmailAndPassword(authInstance, email, pass);
-          showAuthMsg('Sesión iniciada correctamente.', 'ok');
+
+      if (authInstance) {
+        try {
+          if (authMode === 'register') {
+            await createUserWithEmailAndPassword(authInstance, email, pass);
+            showAuthMsg('Cuenta creada e iniciaste sesión.', 'ok');
+          } else {
+            await signInWithEmailAndPassword(authInstance, email, pass);
+            showAuthMsg('Sesión iniciada correctamente.', 'ok');
+          }
+          try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ email })); } catch (_) {}
+          setTimeout(() => authBackdrop.classList.remove('open'), 650);
+          return;
+        } catch (err) {
+          showAuthMsg(friendlyAuthError(err), 'err');
+          return;
         }
-        setTimeout(() => authBackdrop.classList.remove('open'), 700);
-      } catch (err) {
-        showAuthMsg('Error: ' + err.message, 'err');
       }
+
+      try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ email })); } catch (_) {}
+      applySessionUI(email);
+      showAuthMsg(authMode === 'register' ? 'Cuenta creada e iniciaste sesión.' : 'Sesión iniciada correctamente.', 'ok');
+      setTimeout(() => authBackdrop.classList.remove('open'), 650);
     });
 
     logoutUserBtn.addEventListener('click', async () => {
-      if (authInstance) await signOut(authInstance);
+      try { localStorage.removeItem(LOCAL_SESSION_KEY); } catch (_) {}
+      if (authInstance) {
+        try { await signOut(authInstance); } catch (_) {}
+      }
+      applySessionUI(null);
     });
 
-    async function initFirebase() {
+    // Gestión de servicios (crear, editar, borrar)
+    function showAdminStatus(msg, type = 'ok') {
+      adminStatus.textContent = msg;
+      adminStatus.className = `admin-status ${type}`;
+    }
+
+    function parsePricesInput(rawText) {
+      return rawText
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split('|');
+          const label = (parts[0] || '').trim() || 'Opción';
+          let rawVal = (parts[1] || parts[0] || '').trim();
+          let struck = false;
+          if (rawVal.startsWith('~') && rawVal.endsWith('~') && rawVal.length > 2) {
+            struck = true;
+            rawVal = rawVal.slice(1, -1).trim();
+          }
+          if (!struck && /^\d[\d.]*$/.test(rawVal)) {
+            rawVal = '$' + rawVal;
+          }
+          return { label, value: rawVal, struck };
+        });
+    }
+
+    function formatPricesForTextarea(prices = []) {
+      return prices
+        .map(p => {
+          const val = p.struck ? `~${p.value}~` : p.value;
+          return `${p.label} | ${val}`;
+        })
+        .join('\n');
+    }
+
+    function parseLinksInput(rawText) {
+      const clean = (rawText || '').trim();
+      if (!clean) {
+        return [
+          { text: "Planes disponibles", href: "" },
+          { text: "Consultar", href: "https://wa.me/542994737421", external: true }
+        ];
+      }
+      const tokens = clean.split(/\r?\n|\s*\|\s*(?=[^|]+\s*\|\s*https?:\/\/|[^|]+\s*\|\s*$)/);
+      // Soporta tanto "Texto | URL" por línea como "Texto1 | URL1 | Texto2 | URL2"
+      const parts = clean.includes('\n')
+        ? clean.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+        : splitLinkPairs(clean);
+
+      return parts.map(pair => {
+        const idx = pair.indexOf('|');
+        if (idx === -1) return { text: pair.trim(), href: "" };
+        const text = pair.slice(0, idx).trim();
+        const href = pair.slice(idx + 1).trim();
+        return {
+          text: text || "Consultar",
+          href,
+          external: /^https?:\/\//i.test(href)
+        };
+      }).filter(l => l.text);
+    }
+
+    function splitLinkPairs(str) {
+      const pieces = str.split('|').map(s => s.trim());
+      const out = [];
+      for (let i = 0; i < pieces.length; i += 2) {
+        const label = pieces[i] || '';
+        const url = pieces[i + 1] ?? '';
+        if (label) out.push(`${label} | ${url}`);
+      }
+      return out.length ? out : [str];
+    }
+
+    function formatLinksForInput(links = []) {
+      return links
+        .map(l => `${l.text} | ${l.href || ''}`)
+        .join(' | ');
+    }
+
+    function resetServiceForm() {
+      editServiceId.value = '';
+      serviceForm.reset();
+      svcIcon.value = '✨';
+      adminFormTitle.textContent = 'Nuevo servicio / producto';
+      saveServiceBtn.textContent = 'Guardar servicio';
+      cancelEditBtn.style.display = 'none';
+    }
+
+    function startEditService(id) {
+      const item = catalogItems.find(s => String(s.id) === String(id));
+      if (!item) return;
+      editServiceId.value = item.id;
+      svcTitle.value = item.title || '';
+      svcCategory.value = item.category || 'streaming';
+      svcIcon.value = item.icon || '✨';
+      svcPill.value = item.pill || '';
+      svcDescription.value = item.description || '';
+      svcPrices.value = formatPricesForTextarea(item.prices);
+      svcLinks.value = formatLinksForInput(item.links);
+      adminFormTitle.textContent = `Editando: ${item.title}`;
+      saveServiceBtn.textContent = 'Actualizar servicio';
+      cancelEditBtn.style.display = 'inline-flex';
+      adminStatus.className = 'admin-status';
+      adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function deleteServiceById(id) {
+      const item = catalogItems.find(s => String(s.id) === String(id));
+      if (!item) return;
+      const confirmed = confirm(`¿Seguro que querés borrar "${item.title}" del catálogo?`);
+      if (!confirmed) return;
+
+      const updatedList = catalogItems.filter(s => String(s.id) !== String(id));
+      renderServiceCards(updatedList);
+      saveLocalCatalog(updatedList);
+
+      if (dbInstance && !String(id).startsWith('local-')) {
+        try {
+          await deleteDoc(doc(dbInstance, "servicios", String(id)));
+          showAdminStatus(`"${item.title}" fue eliminado correctamente.`, 'ok');
+          return;
+        } catch (err) {
+          console.warn("Eliminado en vista local:", err);
+        }
+      }
+      showAdminStatus(`"${item.title}" fue eliminado del catálogo.`, 'ok');
+      if (editServiceId.value === String(id)) resetServiceForm();
+    }
+
+    function renderAdminList() {
+      if (!currentUser) return;
+      adminServiceList.innerHTML = '';
+      if (!catalogItems.length) {
+        adminServiceList.innerHTML = '<div class="cart-empty">No hay servicios cargados todavía.</div>';
+        return;
+      }
+
+      catalogItems.forEach(item => {
+        const firstPrice = (item.prices || []).find(p => !p.struck)?.value || '';
+        const row = document.createElement('div');
+        row.className = 'admin-row';
+        row.innerHTML = `
+          <div class="admin-row-info">
+            <strong>${escapeHtml(item.icon || '✨')} ${escapeHtml(item.title)}</strong>
+            <span>Categoría: ${escapeHtml(item.category || 'streaming')}${firstPrice ? ` · Desde ${escapeHtml(firstPrice)}` : ''} · ${(item.prices || []).length} opción(es)</span>
+          </div>
+          <div class="admin-row-btns">
+            <button type="button" class="btn-edit" data-edit="${escapeHtml(item.id)}">Editar</button>
+            <button type="button" class="btn-delete" data-del="${escapeHtml(item.id)}">Borrar</button>
+          </div>
+        `;
+        row.querySelector('[data-edit]').addEventListener('click', () => startEditService(item.id));
+        row.querySelector('[data-del]').addEventListener('click', () => deleteServiceById(item.id));
+        adminServiceList.appendChild(row);
+      });
+    }
+
+    serviceForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = svcTitle.value.trim();
+      const cat = svcCategory.value;
+      const icon = svcIcon.value.trim() || '✨';
+      const pill = svcPill.value.trim() || 'Disponible';
+      const description = svcDescription.value.trim();
+      const prices = parsePricesInput(svcPrices.value);
+      const links = parseLinksInput(svcLinks.value);
+
+      if (!title || !description || !prices.length) {
+        showAdminStatus('Completá nombre, descripción y al menos un precio.', 'err');
+        return;
+      }
+
+      const existingId = editServiceId.value;
+      const searchText = `${title} ${cat} ${pill} ${description} ${prices.map(p => `${p.label} ${p.value}`).join(' ')}`.toLowerCase();
+
+      if (existingId) {
+        const payload = {
+          title,
+          category: cat,
+          icon,
+          pill,
+          description,
+          prices,
+          links,
+          search: searchText
+        };
+        const updatedList = catalogItems.map(item =>
+          String(item.id) === String(existingId) ? { ...item, ...payload } : item
+        );
+        renderServiceCards(updatedList);
+        saveLocalCatalog(updatedList);
+
+        if (dbInstance && !String(existingId).startsWith('local-')) {
+          try {
+            await updateDoc(doc(dbInstance, "servicios", String(existingId)), payload);
+          } catch (err) {
+            console.warn("Actualizado localmente:", err);
+          }
+        }
+        showAdminStatus(`"${title}" actualizado correctamente.`, 'ok');
+        resetServiceForm();
+      } else {
+        const nextOrder = catalogItems.length + 1;
+        const newItem = {
+          id: `local-${Date.now()}`,
+          order: nextOrder,
+          title,
+          category: cat,
+          icon,
+          pill,
+          description,
+          prices,
+          links,
+          search: searchText
+        };
+
+        if (dbInstance) {
+          try {
+            const docRef = await addDoc(collection(dbInstance, "servicios"), {
+              order: nextOrder,
+              title,
+              category: cat,
+              icon,
+              pill,
+              description,
+              prices,
+              links,
+              search: searchText
+            });
+            newItem.id = docRef.id;
+          } catch (err) {
+            console.warn("Guardado localmente:", err);
+          }
+        }
+
+        const updatedList = [...catalogItems, newItem];
+        renderServiceCards(updatedList);
+        saveLocalCatalog(updatedList);
+        showAdminStatus(`"${title}" agregado al catálogo.`, 'ok');
+        resetServiceForm();
+      }
+    });
+
+    cancelEditBtn.addEventListener('click', resetServiceForm);
+    resetAdminFormBtn.addEventListener('click', resetServiceForm);
+
+    const savedLocal = loadLocalCatalog();
+    renderServiceCards(savedLocal || SERVICIOS_RESPALDO);
+
+    try {
+      const savedSess = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || 'null');
+      if (savedSess?.email) applySessionUI(savedSess.email);
+    } catch (_) {}
+
+    async function initApp() {
       try {
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(backendConfig);
         authInstance = getAuth(app);
+        await setPersistence(authInstance, browserLocalPersistence);
+
         onAuthStateChanged(authInstance, (user) => {
           if (user) {
-            openAuthBtn.style.display = 'none';
-            userBadge.classList.add('show');
-            userEmailLabel.textContent = user.email;
+            try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ email: user.email })); } catch (_) {}
+            applySessionUI(user.email);
           } else {
-            openAuthBtn.style.display = 'inline-flex';
-            userBadge.classList.remove('show');
-            userEmailLabel.textContent = '';
+            try { localStorage.removeItem(LOCAL_SESSION_KEY); } catch (_) {}
+            applySessionUI(null);
           }
         });
 
-        const db = getFirestore(app);
-        const q = query(collection(db, "servicios"), orderBy("order", "asc"));
+        dbInstance = getFirestore(app);
+        const q = query(collection(dbInstance, "servicios"), orderBy("order", "asc"));
         const snap = await getDocs(q);
         if (!snap.empty) {
           const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderServiceCards(docs);
+          saveLocalCatalog(docs);
         }
       } catch (err) {
-        console.warn("Usando catálogo local de respaldo:", err);
+        console.warn("Usando respaldo local:", err);
       }
     }
 
-    initFirebase();
+    initApp();
   </script>
 </body>
 </html>
