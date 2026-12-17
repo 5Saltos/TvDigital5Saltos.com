@@ -35,7 +35,7 @@
     html{scroll-behavior:smooth}
     body{margin:0;background:#f4f2f1;color:#171416;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
     a{color:inherit;text-decoration:none}
-    button{font:inherit}
+    button,input{font:inherit}
     .wrap{width:min(1160px,calc(100% - 38px));margin:auto}
     .topline{height:5px;background:linear-gradient(90deg,#7e0712,#ed1c2e,#ff8c95)}
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #ded8d9}
@@ -46,8 +46,11 @@
     .navlinks{display:flex;gap:25px;color:#3c3639;font-size:13px;font-weight:700}
     .navlinks a:hover{color:#790d1c}
     .nav-actions{display:flex;align-items:center;gap:10px}
-    .nav-login{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:11px 15px;font-size:13px;font-weight:800;color:#171416;background:#fff;transition:.2s}
+    .nav-login{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:11px 14px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
     .nav-login:hover{border-color:#790d1c;color:#790d1c}
+    .nav-user{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:8px 11px}
+    .nav-user.show{display:inline-flex}
+    .nav-logout{border:0;background:transparent;color:#790d1c;font-size:12px;font-weight:900;cursor:pointer;padding:0 2px;text-decoration:underline}
     .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:5px;padding:12px 18px;font-weight:850;cursor:pointer;transition:.2s}
     .nav-cta,.btn-red{background:#790d1c;color:#fff}
     .nav-cta:hover,.btn-red:hover{background:#a51b2b;transform:translateY(-2px)}
@@ -124,13 +127,24 @@
     .cart-fab:hover{background:#a51b2b;transform:translateY(-2px)}
     .cart-badge{background:#fff;color:#790d1c;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:950}
 
-    .cart-backdrop{position:fixed;inset:0;background:rgba(17,16,18,.58);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
-    .cart-backdrop.open{display:flex}
-    .cart-modal{background:#fff;color:#171416;width:min(480px,100%);max-height:88vh;border-radius:10px;border:1px solid #ded8d9;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
-    .cart-head{padding:18px 20px;border-bottom:1px solid #eee8e9;display:flex;justify-content:space-between;align-items:center}
-    .cart-head h3{margin:0;font-size:19px;color:#171416}
-    .cart-close{background:transparent;border:1px solid #ded8d9;border-radius:5px;width:32px;height:32px;cursor:pointer;font-weight:900;color:#696367}
-    .cart-body{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+    .cart-backdrop,.auth-backdrop{position:fixed;inset:0;background:rgba(17,16,18,.58);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+    .cart-backdrop.open,.auth-backdrop.open{display:flex}
+    .cart-modal,.auth-modal{background:#fff;color:#171416;width:min(480px,100%);max-height:88vh;border-radius:10px;border:1px solid #ded8d9;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+    .cart-head,.auth-head{padding:18px 20px;border-bottom:1px solid #eee8e9;display:flex;justify-content:space-between;align-items:center}
+    .cart-head h3,.auth-head h3{margin:0;font-size:19px;color:#171416}
+    .cart-close,.auth-close{background:transparent;border:1px solid #ded8d9;border-radius:5px;width:32px;height:32px;cursor:pointer;font-weight:900;color:#696367}
+    .cart-body,.auth-body{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .auth-tab{padding:10px;border:1px solid #d8d1d3;background:#faf8f8;color:#3c3639;border-radius:5px;font-size:12px;font-weight:850;cursor:pointer}
+    .auth-tab.active{background:#790d1c;border-color:#790d1c;color:#fff}
+    .auth-field{display:flex;flex-direction:column;gap:5px;text-align:left}
+    .auth-field label{font-size:12px;font-weight:800;color:#3c3639}
+    .auth-field input{width:100%;padding:10px 12px;border:1px solid #d8d1d3;border-radius:5px;font-size:14px}
+    .auth-submit{width:100%;background:#790d1c;color:#fff;border:0;border-radius:6px;padding:12px 16px;font-size:14px;font-weight:900;cursor:pointer}
+    .auth-submit:hover{background:#a51b2b}
+    .auth-msg{display:none;font-size:12px;padding:9px 11px;border-radius:5px;font-weight:700}
+    .auth-msg.ok{display:block;background:#d1e7dd;color:#146c43;border:1px solid #badbcc}
+    .auth-msg.err{display:block;background:#f8d7da;color:#842029;border:1px solid #f5c2c7}
     .cart-empty{text-align:center;color:#696367;font-size:13px;padding:24px 0}
     .cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#faf8f8;border:1px solid #ebe5e6;border-radius:6px}
     .cart-item-info{font-size:13px}
@@ -155,8 +169,8 @@
       .wrap{width:min(100% - 28px,1160px)}
       .nav{height:76px;padding:0 14px}
       .navlinks{display:none}
-      .nav-login{padding:9px 11px;font-size:12px}
-      .nav-cta{padding:10px 13px;font-size:12px}
+      .nav-login{padding:9px 10px;font-size:11px}
+      .nav-cta{padding:10px 12px;font-size:11px}
       .hero{padding:70px 0 62px}
       h1{letter-spacing:-2.5px}
       .hero p{font-size:15px}
@@ -187,7 +201,11 @@
         <a href="#servicios">Servicios</a><a href="#panel">Panel reseller</a><a href="#canal">Canal WhatsApp</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-login" href="admin.html">Iniciar sesión</a>
+        <button class="nav-login" id="openAuthBtn" type="button">Iniciar sesión</button>
+        <div class="nav-user" id="userBadge">
+          <span id="userEmailLabel"></span>
+          <button class="nav-logout" id="logoutUserBtn" type="button">Salir</button>
+        </div>
         <a class="nav-cta" href="https://wa.me/542994737421" target="_blank" rel="noopener">Consultar</a>
       </div>
     </div>
@@ -266,6 +284,33 @@
     </div>
   </footer>
 
+  <div class="auth-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-modal">
+      <div class="auth-head">
+        <h3 id="authTitle">Tu cuenta</h3>
+        <button class="auth-close" id="closeAuthBtn" type="button" aria-label="Cerrar ventana de cuenta">✕</button>
+      </div>
+      <div class="auth-body">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" type="button">Iniciar sesión</button>
+          <button class="auth-tab" id="tabRegister" type="button">Crear cuenta</button>
+        </div>
+        <div class="auth-msg" id="authMsg"></div>
+        <form id="userAuthForm">
+          <div class="auth-field" style="margin-bottom:10px">
+            <label for="authEmail">Correo electrónico</label>
+            <input id="authEmail" type="email" placeholder="tunombre@correo.com" required>
+          </div>
+          <div class="auth-field" style="margin-bottom:14px">
+            <label for="authPassword">Contraseña</label>
+            <input id="authPassword" type="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+          </div>
+          <button class="auth-submit" id="authSubmitBtn" type="submit">Iniciar sesión</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <button class="cart-fab" id="openCartBtn" type="button" aria-label="Abrir carrito de compras">
     🛒 Carrito <span class="cart-badge" id="cartCount">0</span>
   </button>
@@ -304,6 +349,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC7t6WTWMdwjHlfubmOPcLI3MYqAjviTy0",
@@ -690,9 +742,91 @@
 
     renderServiceCards(SERVICIOS_RESPALDO);
 
-    async function loadServicesFromFirestore() {
+    const openAuthBtn = document.getElementById('openAuthBtn');
+    const closeAuthBtn = document.getElementById('closeAuthBtn');
+    const authBackdrop = document.getElementById('authBackdrop');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const userAuthForm = document.getElementById('userAuthForm');
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authMsg = document.getElementById('authMsg');
+    const userBadge = document.getElementById('userBadge');
+    const userEmailLabel = document.getElementById('userEmailLabel');
+    const logoutUserBtn = document.getElementById('logoutUserBtn');
+
+    let authMode = 'login';
+    let authInstance = null;
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isRegister = mode === 'register';
+      tabLogin.classList.toggle('active', !isRegister);
+      tabRegister.classList.toggle('active', isRegister);
+      authSubmitBtn.textContent = isRegister ? 'Crear cuenta' : 'Iniciar sesión';
+      authMsg.className = 'auth-msg';
+      authMsg.textContent = '';
+    }
+
+    function showAuthMsg(text, type = 'ok') {
+      authMsg.textContent = text;
+      authMsg.className = `auth-msg ${type}`;
+    }
+
+    openAuthBtn.addEventListener('click', () => {
+      setAuthMode('login');
+      authBackdrop.classList.add('open');
+    });
+    closeAuthBtn.addEventListener('click', () => authBackdrop.classList.remove('open'));
+    authBackdrop.addEventListener('click', e => {
+      if (e.target === authBackdrop) authBackdrop.classList.remove('open');
+    });
+    tabLogin.addEventListener('click', () => setAuthMode('login'));
+    tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+    userAuthForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!authInstance) {
+        showAuthMsg('No se pudo inicializar el servicio de cuentas.', 'err');
+        return;
+      }
+      const email = authEmail.value.trim();
+      const pass = authPassword.value;
+      try {
+        if (authMode === 'register') {
+          await createUserWithEmailAndPassword(authInstance, email, pass);
+          showAuthMsg('Cuenta creada e iniciaste sesión.', 'ok');
+        } else {
+          await signInWithEmailAndPassword(authInstance, email, pass);
+          showAuthMsg('Sesión iniciada correctamente.', 'ok');
+        }
+        setTimeout(() => authBackdrop.classList.remove('open'), 700);
+      } catch (err) {
+        showAuthMsg('Error: ' + err.message, 'err');
+      }
+    });
+
+    logoutUserBtn.addEventListener('click', async () => {
+      if (authInstance) await signOut(authInstance);
+    });
+
+    async function initFirebase() {
       try {
         const app = initializeApp(firebaseConfig);
+        authInstance = getAuth(app);
+        onAuthStateChanged(authInstance, (user) => {
+          if (user) {
+            openAuthBtn.style.display = 'none';
+            userBadge.classList.add('show');
+            userEmailLabel.textContent = user.email;
+          } else {
+            openAuthBtn.style.display = 'inline-flex';
+            userBadge.classList.remove('show');
+            userEmailLabel.textContent = '';
+          }
+        });
+
         const db = getFirestore(app);
         const q = query(collection(db, "servicios"), orderBy("order", "asc"));
         const snap = await getDocs(q);
@@ -705,7 +839,7 @@
       }
     }
 
-    loadServicesFromFirestore();
+    initFirebase();
   </script>
 </body>
 </html>
