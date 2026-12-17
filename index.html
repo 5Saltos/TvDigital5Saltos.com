@@ -45,15 +45,15 @@
     .brand small{display:block;color:#716a6d;font-size:10px;letter-spacing:2px;font-weight:700;margin-top:-3px}
     .navlinks{display:flex;gap:25px;color:#3c3639;font-size:13px;font-weight:700}
     .navlinks a:hover{color:#790d1c}
-    .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
-    .nav-login,.nav-admin-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:10px 14px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap}
+    .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;flex-wrap:wrap}
+    .nav-login,.nav-admin-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8d1d3;border-radius:5px;padding:9px 13px;font-size:12px;font-weight:800;color:#171416;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap;width:auto}
     .nav-login:hover,.nav-admin-link:hover{border-color:#790d1c;color:#790d1c}
     .nav-admin-link{display:none;border-color:#790d1c;color:#790d1c}
     .nav-admin-link.show{display:inline-flex}
-    .nav-user{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:8px 11px;max-width:220px}
+    .nav-user{display:none;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#171416;background:#f4f2f1;border:1px solid #ded8d9;border-radius:5px;padding:7px 10px;max-width:190px;width:auto}
     .nav-user.show{display:inline-flex}
     .nav-user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .nav-logout{border:0;background:transparent;color:#790d1c;font-size:12px;font-weight:900;cursor:pointer;padding:0 2px;text-decoration:underline;flex-shrink:0}
+    .nav-logout{border:0;background:transparent;color:#790d1c;font-size:12px;font-weight:900;cursor:pointer;padding:0;text-decoration:underline;flex:0 0 auto;width:auto;white-space:nowrap}
     .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:5px;padding:12px 18px;font-weight:850;cursor:pointer;transition:.2s}
     .nav-cta,.btn-red{background:#790d1c;color:#fff}
     .nav-cta:hover,.btn-red:hover{background:#a51b2b;transform:translateY(-2px)}
@@ -113,7 +113,7 @@
     .admin-field textarea{min-height:76px;resize:vertical}
     .admin-hint{font-size:11px;color:#696367;margin-top:2px}
     .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-    .btn-secondary{background:#fff;color:#3c3639;border:1px solid #cfc6c9;border-radius:5px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer}
+    .btn-secondary{background:#fff;color:#3c3639;border:1px solid #cfc6c9;border-radius:5px;padding:10px 15px;font-size:12px;font-weight:800;cursor:pointer;width:auto}
     .btn-secondary:hover{border-color:#790d1c;color:#790d1c}
     .admin-status{margin-top:12px;font-size:12px;font-weight:700;padding:10px 12px;border-radius:6px;display:none}
     .admin-status.ok{display:block;background:#d1e7dd;color:#146c43;border:1px solid #badbcc}
@@ -124,9 +124,9 @@
     .admin-row-info strong{font-size:14px;color:#171416}
     .admin-row-info span{font-size:12px;color:#696367}
     .admin-row-btns{display:flex;gap:8px;flex-wrap:wrap}
-    .btn-edit{background:#fff;color:#790d1c;border:1px solid #790d1c;border-radius:5px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+    .btn-edit{background:#fff;color:#790d1c;border:1px solid #790d1c;border-radius:5px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;width:auto}
     .btn-edit:hover{background:#790d1c;color:#fff}
-    .btn-delete{background:#fff;color:#991b1b;border:1px solid #e5b4b4;border-radius:5px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+    .btn-delete{background:#fff;color:#991b1b;border:1px solid #e5b4b4;border-radius:5px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;width:auto}
     .btn-delete:hover{background:#991b1b;border-color:#991b1b;color:#fff}
 
     .feature-panel{background:#790d1c;color:#fff;border:1px solid #790d1c;border-radius:8px;padding:42px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
@@ -157,7 +157,7 @@
     .variant-opt:hover{border-color:#790d1c;background:#fff5f6}
     .variant-opt strong{color:#790d1c;margin-left:8px;white-space:nowrap}
 
-    .cart-fab{position:fixed;right:20px;bottom:20px;z-index:50;background:#790d1c;color:#fff;border:2px solid #fff;border-radius:999px;padding:13px 20px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(28,8,12,.28);display:flex;align-items:center;gap:9px;transition:.2s}
+    .cart-fab{position:fixed;right:20px;bottom:20px;z-index:50;background:#790d1c;color:#fff;border:2px solid #fff;border-radius:999px;padding:13px 20px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(28,8,12,.28);display:flex;align-items:center;gap:9px;transition:.2s;width:auto}
     .cart-fab:hover{background:#a51b2b;transform:translateY(-2px)}
     .cart-badge{background:#fff;color:#790d1c;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:950}
 
@@ -210,9 +210,9 @@
       .brand{font-size:14px;gap:8px;margin-right:auto}
       .brand-logo{width:44px;height:44px;flex-basis:44px}
       .brand small{font-size:7.5px;letter-spacing:1.1px}
-      .nav-actions{gap:6px;flex:1 1 auto;justify-content:flex-end}
-      .nav-login,.nav-admin-link{padding:8px 10px;font-size:11px}
-      .nav-user{padding:6px 8px;font-size:11px;max-width:165px;gap:6px}
+      .nav-actions{gap:6px;flex:0 0 auto;justify-content:flex-end}
+      .nav-login,.nav-admin-link{padding:7px 9px;font-size:11px}
+      .nav-user{padding:6px 8px;font-size:11px;max-width:130px;gap:5px}
       .hero{padding:70px 0 62px}
       h1{letter-spacing:-2.5px}
       .hero p{font-size:15px}
@@ -932,6 +932,7 @@
     let authInstance = null;
     let dbInstance = null;
     let currentUser = null;
+    let isSigningOut = false;
 
     function applySessionUI(email) {
       currentUser = email ? { email } : null;
@@ -1019,11 +1020,12 @@
     });
 
     logoutUserBtn.addEventListener('click', async () => {
+      isSigningOut = true;
       try { localStorage.removeItem(LOCAL_SESSION_KEY); } catch (_) {}
       if (authInstance) {
         try { await signOut(authInstance); } catch (_) {}
       }
-      applySessionUI(null);
+      window.location.reload();
     });
 
     function showAdminStatus(msg, type = 'ok') {
@@ -1285,6 +1287,7 @@
         await setPersistence(authInstance, browserLocalPersistence);
 
         onAuthStateChanged(authInstance, (user) => {
+          if (isSigningOut) return;
           if (user) {
             try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ email: user.email })); } catch (_) {}
             applySessionUI(user.email);
@@ -1297,7 +1300,8 @@
         dbInstance = getFirestore(app);
         const q = query(collection(dbInstance, "servicios"), orderBy("order", "asc"));
         const snap = await getDocs(q);
-        if (!snap.empty) {
+        if (!snap.emp
+            ty) {
           const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderServiceCards(docs);
           saveLocalCatalog(docs);
