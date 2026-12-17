@@ -37,11 +37,18 @@
       margin:0;background:#f4f2f1;color:#171416;
       font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
       line-height:1.55;
-      animation:pageFadeIn .35s cubic-bezier(.22,1,.36,1) both;
+      animation:pageFadeIn .3s ease both;
+    }
+    body.modal-open{
+      overflow:hidden !important;
+      position:fixed !important;
+      left:0;right:0;width:100%;
+      touch-action:none;
+      overscroll-behavior:none;
     }
     @keyframes pageFadeIn{
-      from{opacity:0;transform:translateY(6px)}
-      to{opacity:1;transform:translateY(0)}
+      from{opacity:0}
+      to{opacity:1}
     }
     a{color:inherit;text-decoration:none}
     button,input,select,textarea{font:inherit}
@@ -187,34 +194,37 @@
     .cart-badge{background:#fff;color:#790d1c;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:950}
 
     .cart-backdrop,.auth-backdrop{
-      position:fixed;inset:0;background:rgba(17,16,18,0);
-      z-index:60;display:none;align-items:center;justify-content:center;
+      position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+      background:rgba(17,16,18,0);
+      z-index:9999;display:none;align-items:center;justify-content:center;
       padding:16px;opacity:0;pointer-events:none;
+      overflow:hidden;touch-action:none;overscroll-behavior:none;
       transition:opacity .24s cubic-bezier(.22,1,.36,1),background-color .24s cubic-bezier(.22,1,.36,1);
     }
     .cart-backdrop.open,.auth-backdrop.open{
       display:flex;opacity:1;pointer-events:auto;background:rgba(17,16,18,.58);
     }
     .cart-modal,.auth-modal{
-      background:#fff;color:#171416;width:min(480px,100%);max-height:88vh;
+      background:#fff;color:#171416;width:min(480px,100%);max-height:88dvh;
       border-radius:10px;border:1px solid #ded8d9;
       box-shadow:0 24px 60px rgba(0,0,0,.35);
       display:flex;flex-direction:column;overflow:hidden;
-      transform:translateY(14px) scale(.97);opacity:0;
-      transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .24s cubic-bezier(.22,1,.36,1);
+      transform:scale(.97);opacity:0;
+      transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s cubic-bezier(.22,1,.36,1);
     }
     .cart-backdrop.open .cart-modal,.auth-backdrop.open .auth-modal{
-      transform:translateY(0) scale(1);opacity:1;
+      transform:scale(1);opacity:1;
     }
     @keyframes popIn{
-      from{opacity:0;transform:translateY(6px) scale(.98)}
-      to{opacity:1;transform:translateY(0) scale(1)}
+      from{opacity:0;transform:scale(.98)}
+      to{opacity:1;transform:scale(1)}
     }
     .cart-head,.auth-head{padding:18px 20px;border-bottom:1px solid #eee8e9;display:flex;justify-content:space-between;align-items:center}
     .cart-head h3,.auth-head h3{margin:0;font-size:19px;color:#171416}
     .cart-close,.auth-close{background:transparent;border:1px solid #ded8d9;border-radius:5px;width:32px;height:32px;cursor:pointer;font-weight:900;color:#696367;transition:.18s}
     .cart-close:hover,.auth-close:hover{border-color:#790d1c;color:#790d1c;transform:rotate(90deg)}
     .cart-body,.auth-body{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .auth-body{overflow:hidden}
     .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .auth-tab{padding:10px;border:1px solid #d8d1d3;background:#faf8f8;color:#3c3639;border-radius:5px;font-size:12px;font-weight:850;cursor:pointer;transition:.2s}
     .auth-tab.active{background:#790d1c;border-color:#790d1c;color:#fff}
@@ -541,6 +551,20 @@
 
     const LOCAL_CATALOG_KEY = "tvdigital5saltos_catalogo_v1";
     const LOCAL_SESSION_KEY = "tvdigital5saltos_sesion_v1";
+
+    let lockedScrollY = 0;
+    function lockBodyScroll() {
+      if (document.body.classList.contains('modal-open')) return;
+      lockedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = `-${lockedScrollY}px`;
+      document.body.classList.add('modal-open');
+    }
+    function unlockBodyScroll() {
+      if (!document.body.classList.contains('modal-open')) return;
+      document.body.classList.remove('modal-open');
+      document.body.style.top = '';
+      window.scrollTo(0, lockedScrollY);
+    }
 
     const search = document.getElementById('search');
     const cardsContainer = document.getElementById('cards');
@@ -921,16 +945,22 @@
       sendWaOrder.href = `https://wa.me/542994737421?text=${encodeURIComponent(msg)}`;
     }
 
-    openCartBtn.addEventListener('click', () => {
+    function openCartModal() {
       transferFeedback.classList.remove('show');
       payTransferBtn.classList.remove('copied');
       payTransferBtn.textContent = `Pagar con transferencia (Copiar alias ${ALIAS_TRANSFERENCIA})`;
       cartBackdrop.classList.add('open');
-    });
+      lockBodyScroll();
+    }
+    function closeCartModal() {
+      cartBackdrop.classList.remove('open');
+      unlockBodyScroll();
+    }
 
-    closeCartBtn.addEventListener('click', () => cartBackdrop.classList.remove('open'));
+    openCartBtn.addEventListener('click', openCartModal);
+    closeCartBtn.addEventListener('click', closeCartModal);
     cartBackdrop.addEventListener('click', e => {
-      if (e.target === cartBackdrop) cartBackdrop.classList.remove('open');
+      if (e.target === cartBackdrop) closeCartModal();
     });
 
     payTransferBtn.addEventListener('click', async () => {
@@ -1032,24 +1062,34 @@
       return 'No se pudo completar la operación. Revisá tus datos e intentá de nuevo.';
     }
 
+    function openAuthModal() {
+      setAuthMode('login');
+      authSubmitBtn.disabled = false;
+      authBackdrop.classList.add('open');
+      lockBodyScroll();
+    }
+    function closeAuthModal() {
+      authBackdrop.classList.remove('open');
+      unlockBodyScroll();
+    }
+
     function finishAuthAndReload(message) {
       isAuthTransitioning = true;
       showAuthMsg(message, 'ok');
       authSubmitBtn.disabled = true;
       setTimeout(() => {
-        authBackdrop.classList.remove('open');
+        closeAuthModal();
         window.location.reload();
       }, 320);
     }
 
-    openAuthBtn.addEventListener('click', () => {
-      setAuthMode('login');
-      authSubmitBtn.disabled = false;
-      authBackdrop.classList.add('open');
-    });
-    closeAuthBtn.addEventListener('click', () => authBackdrop.classList.remove('open'));
+    authBackdrop.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    authBackdrop.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+
+    openAuthBtn.addEventListener('click', openAuthModal);
+    closeAuthBtn.addEventListener('click', closeAuthModal);
     authBackdrop.addEventListener('click', e => {
-      if (e.target === authBackdrop) authBackdrop.classList.remove('open');
+      if (e.target === authBackdrop) closeAuthModal();
     });
     tabLogin.addEventListener('click', () => setAuthMode('login'));
     tabRegister.addEventListener('click', () => setAuthMode('register'));
