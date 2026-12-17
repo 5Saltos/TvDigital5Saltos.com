@@ -157,7 +157,6 @@
   <main class="wrap">
     <div class="status-msg" id="statusMsg"></div>
 
-    <!-- Login -->
     <section class="card" id="loginSection">
       <h2>Iniciar sesión de administrador</h2>
       <form id="loginForm">
@@ -175,7 +174,6 @@
       </form>
     </section>
 
-    <!-- Panel CRUD -->
     <section class="hidden" id="adminSection">
       <div class="card">
         <div class="actions" style="justify-content:space-between;margin-bottom:14px">
@@ -253,7 +251,6 @@
       getFirestore, collection, doc, getDocs, setDoc, deleteDoc, query, orderBy
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Reemplazá apiKey, messagingSenderId y appId con los valores exactos de tu proyecto de Firebase
     const firebaseConfig = {
       apiKey: "TU_API_KEY",
       authDomain: "panel-administrativo-908dc.firebaseapp.com",
